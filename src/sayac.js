@@ -49,6 +49,7 @@
     store.set('rm-il', sec.value);
     if (S.sabit) { location.href = S.prefix + 'iftara-ne-kadar-kaldi/' + sec.value + '/' + S.idx; return; }
     ilSec(bul(sec.value));
+    if (window.gtag) gtag('event', 'il_secimi', { il: sec.value, yontem: 'liste' });
   });
 
   function konumIste(sessiz) {
@@ -59,6 +60,7 @@
       store.set('rm-il', il.s);
       if (S.sabit && il.s !== S.sabit) { location.href = S.prefix + 'iftara-ne-kadar-kaldi/' + il.s + '/' + S.idx; return; }
       ilSec(il, 'konum');
+      if (window.gtag) gtag('event', 'il_secimi', { il: il.s, yontem: 'konum' });
     }, function () {
       if (!sessiz) $('bs-not').textContent = 'Konum izni verilmedi. İlinizi listeden seçebilirsiniz.';
     }, { timeout: 10000, maximumAge: 3600e3 });

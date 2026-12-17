@@ -14,6 +14,8 @@ const imsakiye = require('../data/imsakiye-2027.json');
 const menuler = require('../data/menuler.js');
 const yazilarElle = require('../data/yazilar.js');
 const dini = require('../data/dini.js');
+const AYAR = require('../data/ayarlar.json');
+const GA = (process.env.GA4_ID || AYAR.ga4 || '').trim();
 const IL = require('../src/illus.js');
 const otoDir = path.join(ROOT, 'data/otomatik');
 const yazilarOto = fs.existsSync(otoDir)
@@ -75,6 +77,8 @@ ${PREVIEW && yol === '' ? '<meta name="claude:search" content="Ramazan menüsü 
 <link rel="icon" href="${p}favicon.svg" type="image/svg+xml">
 <link rel="preload" href="${p}assets/fonts/fraunces-latin-ext-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${p}assets/style.css">
+${GA ? `<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied'});try{if(localStorage.getItem('rm-cerez')==='evet')gtag('consent','update',{analytics_storage:'granted'})}catch(e){}gtag('js',new Date());gtag('config','${GA}');</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=${GA}"></script>` : ''}
 ${schema.map(s => `<script type="application/ld+json">${JSON.stringify(s)}</script>`).join('\n')}
 </head>
 <body>
@@ -99,11 +103,12 @@ ${typeof govde === 'function' ? govde(L) : govde}
 <div class="foot-grid">
 <div><h4>Ramazan Menüsü</h4><p>Her gün için dengeli iftar ve sahur menüleri, 81 il için imsakiye ve oruçta sağlıklı beslenme rehberi.</p></div>
 <div><h4>Popüler imsakiyeler</h4><ul>${['istanbul', 'ankara', 'izmir', 'bursa', 'antalya', 'konya'].map(s => { const il = imsakiye.iller.find(x => x.slug === s); return `<li><a href="${L('iftar-vakti/' + s + '/')}">${il.ad} iftar vakti</a></li>`; }).join('')}</ul></div>
-<div><h4>Ramazan 2027</h4><ul><li><a href="${L('iftara-ne-kadar-kaldi/')}">İftara ne kadar kaldı?</a></li>${dini.tarihler.slice(0, 4).map(t => `<li><a href="${L('ramazan-ne-zaman/' + t.slug + '/')}">${esc(t.kisa)}</a></li>`).join('')}<li><a href="${L('dualar/iftar-duasi/')}">İftar duası</a></li><li><a href="${L('orucu-bozar-mi/')}">Orucu bozan şeyler</a></li><li><a href="${L('hakkinda/')}">Hakkında</a></li></ul></div>
+<div><h4>Ramazan 2027</h4><ul><li><a href="${L('iftara-ne-kadar-kaldi/')}">İftara ne kadar kaldı?</a></li>${dini.tarihler.slice(0, 4).map(t => `<li><a href="${L('ramazan-ne-zaman/' + t.slug + '/')}">${esc(t.kisa)}</a></li>`).join('')}<li><a href="${L('dualar/iftar-duasi/')}">İftar duası</a></li><li><a href="${L('orucu-bozar-mi/')}">Orucu bozan şeyler</a></li><li><a href="${L('hakkinda/')}">Hakkında</a></li><li><a href="${L('gizlilik/')}">Gizlilik ve çerezler</a></li></ul></div>
 <div><h4>Rehber</h4><ul>${yazilar.slice(0, 6).map(y => `<li><a href="${L('rehber/' + y.slug + '/')}">${esc(y.baslik.split(':')[0].split('?')[0])}</a></li>`).join('')}</ul></div>
 </div>
 <p class="foot-note">Vakitler il merkezlerine göre Diyanet İşleri Başkanlığı'nın hesaplama yöntemiyle hazırlanmıştır; ilçelerde birkaç dakikalık farklar olabilir. Resmî vakitler için <a href="https://namazvakitleri.diyanet.gov.tr" rel="noopener">namazvakitleri.diyanet.gov.tr</a> adresini esas alın. Sağlık içerikleri genel bilgilendirme amaçlıdır, tıbbi tavsiye yerine geçmez. © 2027 ramazanmenusu.com</p>
 </div></footer>
+${GA ? `<div class="cerez" id="cerez" hidden><p>Sitenin nasıl kullanıldığını anlamak için Google Analytics çerezlerini kullanmak istiyoruz. Ayrıntılar: <a href="${L('gizlilik/')}">Gizlilik ve çerez politikası</a></p><div><button type="button" class="btn gold" data-cerez="evet">Kabul et</button><button type="button" class="btn ghost" data-cerez="hayir">Reddet</button></div></div>` : ''}
 ${ekScript}
 <script src="${p}assets/app.js" defer></script>
 </body>
@@ -383,6 +388,28 @@ sayfa({
 <p>İmsak, güneş, öğle, ikindi, akşam ve yatsı vakitleri; il merkezlerinin coğrafi koordinatlarına göre Diyanet İşleri Başkanlığı'nın kullandığı yöntem ve temkin süreleriyle hesaplanmış, Diyanet'in yayımladığı İstanbul ve Ankara imsakiyeleriyle karşılaştırılarak doğrulanmıştır. İlçelerde ve il merkezinden uzak yerleşimlerde birkaç dakikalık farklar olabilir. Resmî vakitler için her zaman <a href="https://namazvakitleri.diyanet.gov.tr" rel="noopener">namazvakitleri.diyanet.gov.tr</a> adresini esas alın.</p>
 <h2>Sağlık bilgilendirmesi</h2>
 <p class="uyari">Sitedeki beslenme ve sağlık içerikleri genel bilgilendirme amaçlıdır; tanı veya tedavi önerisi değildir. Diyabet, kalp, böbrek hastalığı gibi kronik rahatsızlığı olanlar, hamile ve emziren kadınlar ve düzenli ilaç kullananlar oruç tutmadan önce hekimlerine danışmalıdır.</p>
+</article></div></section>`
+});
+
+
+// ---------- gizlilik ----------
+sayfa({
+  yol: 'gizlilik/', aktif: '',
+  baslik: 'Gizlilik ve Çerez Politikası | Ramazan Menüsü',
+  aciklama: 'ramazanmenusu.com gizlilik ve çerez politikası: hangi verilerin, hangi amaçla işlendiği ve tercihlerinizi nasıl değiştirebileceğiniz.',
+  hero: `<section class="hero"><div class="wrap"><h1>Gizlilik ve Çerez Politikası</h1><p class="lead">Hangi verileri neden kullandığımızı ve tercihlerinizi nasıl yönetebileceğinizi açıklıyoruz.</p></div></section>`,
+  govde: L => `<section class="section"><div class="wrap"><article class="article">
+<h2>Kişisel veri toplamıyoruz</h2>
+<p>Sitemizde üyelik, form veya yorum alanı yoktur; adınız, e-posta adresiniz gibi kişisel bilgilerinizi istemiyor ve saklamıyoruz.</p>
+<h2>Konum bilgisi</h2>
+<p>"İftara ne kadar kaldı" sayfasında "Konumumu kullan" düğmesine bastığınızda, tarayıcınız izin verirseniz konumunuz yalnızca size en yakın ili bulmak için <strong>cihazınızda</strong> kullanılır. Konum bilginiz sunucularımıza veya üçüncü kişilere gönderilmez.</p>
+<h2>Tarayıcıda saklanan tercihler</h2>
+<p>Seçtiğiniz il ve çerez tercihiniz, bir sonraki ziyaretinizde hatırlanması için tarayıcınızın yerel depolama alanında (localStorage) saklanır. Bu bilgiler cihazınızdan dışarı çıkmaz; tarayıcı verilerinizi silerek kaldırabilirsiniz.</p>
+<h2>Google Analytics</h2>
+<p>Ziyaretçi sayısı, hangi sayfaların okunduğu ve sitenin hangi kaynaklardan ziyaret edildiği gibi <strong>toplu istatistikleri</strong> görmek için Google Analytics 4 kullanıyoruz. Google Analytics çerezleri yalnızca çerez bildiriminde <strong>"Kabul et"</strong> seçeneğini seçmeniz hâlinde etkinleşir; reddederseniz analiz çerezi bırakılmaz. Bu hizmet Google LLC tarafından sağlanır ve veriler yurt dışındaki sunucularda işlenebilir. Ayrıntılar için <a href="https://policies.google.com/privacy?hl=tr" rel="noopener">Google Gizlilik Politikası</a>'na bakabilirsiniz.</p>
+<h2>Tercihinizi değiştirin</h2>
+<p><button type="button" class="btn ghost" data-cerez="sifirla">Çerez tercihimi sıfırla</button></p>
+${AYAR.iletisim ? `<h2>İletişim</h2><p>Sorularınız için: ${esc(AYAR.iletisim)}</p>` : ''}
 </article></div></section>`
 });
 

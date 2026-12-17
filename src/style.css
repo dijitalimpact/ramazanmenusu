@@ -239,3 +239,10 @@ table.imsakiye{width:100%;border-collapse:collapse;font-variant-numeric:tabular-
 .geri-sayim-kart{background:rgba(255,255,255,.06);border:1px solid rgba(212,162,76,.35);border-radius:20px;padding:24px;text-align:center}
 .geri-sayim-kart .gs{font-family:var(--serif);font-size:clamp(2.2rem,6vw,3.2rem);color:#fff;font-variant-numeric:tabular-nums}
 .geri-sayim-kart small{color:#cfc4ab}
+
+/* ---- çerez bildirimi ---- */
+.cerez{position:fixed;left:16px;right:16px;bottom:16px;z-index:50;max-width:720px;margin:0 auto;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:16px;box-shadow:0 20px 50px -20px rgba(22,33,58,.45);padding:16px 18px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.cerez[hidden]{display:none}
+.cerez p{margin:0;flex:1 1 320px;font-size:.95rem}
+.cerez div{display:flex;gap:8px}
+.cerez .btn{min-height:44px}

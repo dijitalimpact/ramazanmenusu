@@ -15,6 +15,21 @@
     });
   });
 
+  // Çerez onayı (Google Analytics, KVKK)
+  var cerez = document.getElementById('cerez');
+  var cerezGet = function () { try { return localStorage.getItem('rm-cerez'); } catch (e) { return null; } };
+  var cerezSet = function (v) { try { if (v) localStorage.setItem('rm-cerez', v); else localStorage.removeItem('rm-cerez'); } catch (e) {} };
+  if (cerez && !cerezGet()) cerez.hidden = false;
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-cerez]');
+    if (!b) return;
+    var v = b.getAttribute('data-cerez');
+    if (v === 'sifirla') { cerezSet(null); if (cerez) cerez.hidden = false; if (window.gtag) gtag('consent', 'update', { analytics_storage: 'denied' }); return; }
+    cerezSet(v);
+    if (window.gtag) gtag('consent', 'update', { analytics_storage: v === 'evet' ? 'granted' : 'denied' });
+    if (cerez) cerez.hidden = true;
+  });
+
   // Tarih sayfalarındaki geri sayımlar
   var gsler = document.querySelectorAll('[data-hedef]:not(.il-ara)');
   function gsCiz() {
