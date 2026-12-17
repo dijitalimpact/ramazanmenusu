@@ -15,6 +15,7 @@ const menuler = require('../data/menuler.js');
 const yazilarElle = require('../data/yazilar.js');
 const dini = require('../data/dini.js');
 const AYAR = require('../data/ayarlar.json');
+const YAYIN = '2026-12-17';
 const GA = (process.env.GA4_ID || AYAR.ga4 || '').trim();
 const IL = require('../src/illus.js');
 const otoDir = path.join(ROOT, 'data/otomatik');
@@ -158,6 +159,25 @@ const faqSchema = sss => ({ '@context': 'https://schema.org', '@type': 'FAQPage'
 const crumbSchema = items => ({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: items.map(([ad, url], i) => ({ '@type': 'ListItem', position: i + 1, name: ad, item: SITE + '/' + url })) });
 const sssHtml = sss => `<div class="sss">${sss.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div>`;
 
+
+// İllere özgü veri: oruç süresi, iftar sırası, İstanbul farkı
+const dk = hm => { const [h, m] = hm.split(':').map(Number); return h * 60 + m; };
+const sureYaz = m => `${Math.floor(m / 60)} saat ${m % 60} dakika`;
+const IL_STAT = {};
+{
+  const ilk = imsakiye.iller.map(i => ({ s: i.slug, ift: dk(i.gunler[0][4]) })).sort((a, b) => a.ift - b.ift);
+  const ist = imsakiye.iller.find(i => i.slug === 'istanbul');
+  for (const i of imsakiye.iller) {
+    const s0 = dk(i.gunler[0][4]) - dk(i.gunler[0][0]), sN = dk(i.gunler[N - 1][4]) - dk(i.gunler[N - 1][0]);
+    const toplam = i.gunler.reduce((a, g) => a + dk(g[4]) - dk(g[0]), 0);
+    IL_STAT[i.slug] = { s0, sN, ort: Math.round(toplam / N), sira: ilk.findIndex(x => x.s === i.slug) + 1, fark: dk(i.gunler[0][4]) - dk(ist.gunler[0][4]) };
+  }
+}
+const farkYaz = (il, f) => f === 0 ? `İstanbul ile aynı saatte` : `İstanbul'dan ${Math.abs(f)} dakika ${f < 0 ? 'önce' : 'sonra'}`;
+const ilOzgun = il => { const t = IL_STAT[il.slug]; return `<h2>${de(il.ad)} oruç kaç saat sürecek?</h2>
+<p>${de(il.ad)} Ramazan'ın ilk günü oruç <strong>${sureYaz(t.s0)}</strong> sürecek. Günler uzadıkça bu süre artacak ve son gün olan 8 Mart'ta <strong>${sureYaz(t.sN)}</strong> olacak; 29 günün ortalaması ${sureYaz(t.ort)}.</p>
+<p>${il.ad}, ilk gün iftarın en erken açıldığı iller sıralamasında 81 il arasında <strong>${t.sira}. sırada</strong>. ${de(il.ad)} ilk iftar ${farkYaz(il, t.fark)} açılıyor.${t.sira <= 10 ? ' Doğu illerinden biri olduğu için iftar ve imsak Türkiye ortalamasından erken.' : t.sira >= 72 ? ' Batı illerinden biri olduğu için iftar ve imsak Türkiye ortalamasından geç.' : ''}</p>`; };
+
 // ---------- temizle + statik dosyalar ----------
 fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(path.join(OUT, 'assets/fonts'), { recursive: true });
@@ -175,7 +195,7 @@ fs.copyFileSync(path.join(ROOT, 'src/sayac.js'), path.join(OUT, 'assets/sayac.js
 fs.copyFileSync(path.join(ROOT, 'src/og.png'), path.join(OUT, 'og.png'));
 fs.writeFileSync(path.join(OUT, 'favicon.svg'), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#16213a"/>${LOGO.replace(/<\/?svg[^>]*>/g, '')}</svg>`);
 
-const ctx = { sayfa, esc, de, pzr, gunTarih, imsakiye, N, KADIR_IDX, IDX, SITE, faqSchema, crumbSchema, sssHtml, OUT, ROOT, dini, IL };
+const ctx = { ilOzgun, IL_STAT, sureYaz, sayfa, esc, de, pzr, gunTarih, imsakiye, N, KADIR_IDX, IDX, SITE, faqSchema, crumbSchema, sssHtml, OUT, ROOT, dini, IL };
 require('./build-dini.js')(ctx);
 
 // ---------- ana sayfa ----------
@@ -183,7 +203,7 @@ require('./build-dini.js')(ctx);
   const m1 = menuler[0];
   sayfa({
     yol: '', aktif: '',
-    baslik: 'Ramazan Menüsü 2027 – İftar ve Sahur Menüleri, İmsakiye, İftar Vakitleri',
+    baslik: 'Ramazan Menüsü 2027: İftar-Sahur Menüleri ve İmsakiye',
     aciklama: 'Ramazan 2027 için her güne iftar ve sahur menüsü, 81 il imsakiye ve iftar vakitleri, sahurda tok tutan ve iftarda mideyi yormayan beslenme önerileri.',
     schema: [{ '@context': 'https://schema.org', '@type': 'WebSite', name: 'Ramazan Menüsü', url: SITE + '/', inLanguage: 'tr-TR' }],
     hero: `<section class="hero"><div class="wrap hero-grid">
@@ -242,11 +262,12 @@ for (const il of imsakiye.iller) {
     [`${de(il.ad)} ilk iftar saat kaçta?`, `${de(il.ad)} ilk oruç 8 Şubat 2027 Pazartesi günü tutulacak ve iftar vakti ${g0[4]}. Ramazan'ın son günü olan 8 Mart'ta iftar vakti ${gS[4]}.`],
     [`${de(il.ad)} ilk sahur ne zaman, imsak kaçta?`, `İlk sahura 7 Şubat'ı 8 Şubat'a bağlayan gece kalkılacak. ${de(il.ad)} 8 Şubat'ta imsak vakti ${g0[0]}.`],
     [`${de(il.ad)} Kadir Gecesi hangi gün?`, `Kadir Gecesi 5 Mart 2027 Cuma'yı 6 Mart'a bağlayan gecedir. O gün ${de(il.ad)} iftar ${il.gunler[KADIR_IDX][4]}.`],
+    [`${de(il.ad)} oruç kaç saat sürecek?`, `${de(il.ad)} ilk gün oruç ${sureYaz(IL_STAT[il.slug].s0)}, son gün ${sureYaz(IL_STAT[il.slug].sN)} sürecek.`],
     [`2027 Ramazan Bayramı ne zaman?`, `Arefe 8 Mart 2027 Pazartesi, Ramazan Bayramı ise 9-11 Mart 2027 tarihlerindedir.`]
   ];
   sayfa({
     yol: `iftar-vakti/${il.slug}/`, aktif: 'imsakiye',
-    baslik: `${il.ad} İftar Vakti 2027 – ${il.ad} İmsakiye ve Sahur Saatleri`,
+    baslik: `${il.ad} İftar Vakti 2027 – İmsakiye, Sahur Saati`,
     aciklama: `${de(il.ad)} iftar saat kaçta? ${il.ad} Ramazan 2027 imsakiyesi: ilk gün imsak ${g0[0]}, iftar ${g0[4]}. 29 günlük imsak, iftar ve namaz vakitleri tablosu.`,
     schema: [faqSchema(sss), crumbSchema([['Ana sayfa', ''], ['İmsakiye', 'imsakiye/'], [`${il.ad} iftar vakti`, `iftar-vakti/${il.slug}/`]])],
     hero: `<section class="hero"><div class="wrap hero-grid">
@@ -269,6 +290,7 @@ ${sayacKart(false, il.ad)}
   </table></div>
   <p style="font-size:.9rem;color:var(--muted)">Vakitler ${il.ad} il merkezi için Diyanet İşleri Başkanlığı'nın hesaplama yöntemiyle hazırlanmıştır. İlçelerde birkaç dakikalık farklar olabilir; resmî vakitler için <a href="https://namazvakitleri.diyanet.gov.tr" rel="noopener">Diyanet</a> sitesini esas alın.</p>
 
+  ${ilOzgun(il)}
   <h2>${de(il.ad)} iftar ve sahur için menü önerisi</h2>
   <p>Vakitleri öğrendiniz, peki sofrada ne olsun? Ramazan'ın her günü için hazırladığımız dengeli <a href="${L('menu/')}">iftar ve sahur menülerine</a> göz atın. Sahurda gün boyu tok tutmak için <a href="${L('rehber/sahurda-ne-yemeli/')}">sahurda ne yemeli</a> rehberimizi, iftarda mideyi yormamak için <a href="${L('rehber/iftarda-ne-yemeli-mideyi-rahatsiz-etmeyen-yiyecekler/')}">iftar rehberimizi</a> okuyabilirsiniz.</p>
 
@@ -356,13 +378,13 @@ sayfa({
 yazilar.forEach(y => {
   const ilgili = yazilar.filter(x => x.slug !== y.slug).sort((a, b) => (b.kategori === y.kategori) - (a.kategori === y.kategori)).slice(0, 3);
   const schema = [
-    { '@context': 'https://schema.org', '@type': 'Article', headline: y.baslik, description: y.ozet, inLanguage: 'tr-TR', mainEntityOfPage: `${SITE}/rehber/${y.slug}/`, publisher: { '@type': 'Organization', name: 'Ramazan Menüsü' }, ...(y.tarih ? { datePublished: y.tarih } : {}) },
+    { '@context': 'https://schema.org', '@type': 'Article', headline: y.baslik, description: y.ozet, inLanguage: 'tr-TR', mainEntityOfPage: `${SITE}/rehber/${y.slug}/`, image: `${SITE}/og.png`, datePublished: y.tarih || YAYIN, dateModified: y.tarih || YAYIN, author: { '@type': 'Organization', name: 'Ramazan Menüsü', url: SITE + '/' }, publisher: { '@type': 'Organization', name: 'Ramazan Menüsü', url: SITE + '/', logo: { '@type': 'ImageObject', url: SITE + '/og.png' } } },
     crumbSchema([['Ana sayfa', ''], ['Sağlık rehberi', 'rehber/'], [y.baslik, `rehber/${y.slug}/`]])
   ];
   if (y.sss && y.sss.length) schema.push(faqSchema(y.sss));
   sayfa({
     yol: `rehber/${y.slug}/`, aktif: 'rehber',
-    baslik: y.baslik + ' | Ramazan Menüsü', aciklama: pzr(y.ozet), schema,
+    baslik: (y.baslik + ' | Ramazan Menüsü').length <= 62 ? y.baslik + ' | Ramazan Menüsü' : y.baslik, aciklama: pzr(y.ozet), schema,
     hero: `<section class="hero"><div class="wrap hero-grid"><div><div class="breadcrumb"><a href="../../${IDX}">Ana sayfa</a> › <a href="../${IDX}">Sağlık rehberi</a></div><span class="eyebrow">${esc(y.kategori)}</span><h1 style="max-width:820px">${esc(y.baslik)}</h1><p class="lead">${esc(y.ozet)}</p></div><div class="hero-illus">${y.kategori === 'Sahur' ? IL.sahur : IL.iftarSofrasi}</div></div></section>`,
     govde: L => `<section class="section"><div class="wrap"><article class="article">
 ${y.govde}

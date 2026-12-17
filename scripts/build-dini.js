@@ -4,7 +4,7 @@ const fs = require('fs');
 const path = require('path');
 
 module.exports = function (ctx) {
-  const { sayfa, esc, de, pzr, gunTarih, imsakiye, N, KADIR_IDX, IDX, SITE, faqSchema, crumbSchema, sssHtml, OUT, ROOT, dini, IL } = ctx;
+  const { ilOzgun, sayfa, esc, de, pzr, gunTarih, imsakiye, N, KADIR_IDX, IDX, SITE, faqSchema, crumbSchema, sssHtml, OUT, ROOT, dini, IL } = ctx;
   const { dualar, bozarmi, tarihler, takvim, KAYNAK_ORUC } = dini;
   const doldur = (html, L) => html.replace(/\{L:([^}]*)\}/g, (_, p) => L(p));
   const HK = { bozmaz: 'Bozmaz', bozar: 'Bozar', duruma: 'Duruma göre' };
@@ -36,7 +36,7 @@ module.exports = function (ctx) {
     const diger = dualar.filter(x => x !== d);
     sayfa({
       yol: `dualar/${d.slug}/`, aktif: 'dualar',
-      baslik: d.baslik + ' | Ramazan Menüsü', aciklama: pzr(d.ozet),
+      baslik: (d.baslik + ' | Ramazan Menüsü').length <= 62 ? d.baslik + ' | Ramazan Menüsü' : d.baslik, aciklama: pzr(d.ozet),
       schema: [{ '@context': 'https://schema.org', '@type': 'Article', headline: d.baslik, description: d.ozet, inLanguage: 'tr-TR' }, crumbSchema([['Ana sayfa', ''], ['Dualar', 'dualar/'], [d.kisa, `dualar/${d.slug}/`]])],
       hero: L => `<section class="hero"><div class="wrap hero-grid"><div>${crumb(L, [['Ana sayfa', ''], ['Dualar', 'dualar/'], [d.kisa, null]])}<span class="eyebrow">Dualar</span><h1>${esc(d.baslik)}</h1><p class="lead">${esc(d.ozet)}</p></div><div class="hero-illus">${d.slug.includes('iftar') ? IL.iftarSofrasi : d.slug.includes('sahur') ? IL.sahur : IL.dua}</div></div></section>`,
       govde: L => `<section class="section"><div class="wrap"><article class="article">
@@ -67,7 +67,7 @@ ${d.kaynakNot ? `<p class="kaynak">Kaynak: <a href="${KAYNAK_ORUC.url}" rel="noo
     const kisaYanit = { bozmaz: 'Hayır, bozmaz.', bozar: 'Evet, bozar.', duruma: 'Duruma göre değişir.' }[b.hukum];
     sayfa({
       yol: `orucu-bozar-mi/${b.slug}/`, aktif: 'bozarmi',
-      baslik: `${b.soru} Diyanet'e Göre Yanıtı`,
+      baslik: b.soru.length <= 46 ? `${b.soru} Diyanet'e Göre` : b.soru,
       aciklama: pzr(`${b.soru} ${kisaYanit} ${b.cevap}`),
       schema: [faqSchema([[b.soru, `${kisaYanit} ${b.cevap}`]]), crumbSchema([['Ana sayfa', ''], ['Orucu bozar mı?', 'orucu-bozar-mi/'], [b.soru, `orucu-bozar-mi/${b.slug}/`]])],
       hero: L => `<section class="hero"><div class="wrap">${crumb(L, [['Ana sayfa', ''], ['Orucu bozar mı?', 'orucu-bozar-mi/'], [b.grup, null]])}<span class="eyebrow">${esc(b.grup)}</span><h1 style="max-width:820px">${esc(b.soru)}</h1><p>${hk(b.hukum)}</p></div></section>`,
@@ -144,12 +144,13 @@ ${b.saglik ? `<p class="uyari">Sağlık durumunuz oruç tutmanıza engel olabili
   for (const i of imsakiye.iller) {
     sayfa({
       yol: `iftara-ne-kadar-kaldi/${i.slug}/`, aktif: 'sayac',
-      baslik: `${i.ad} İftara Ne Kadar Kaldı? ${i.ad} İftar Saati Geri Sayım`,
+      baslik: `${i.ad} İftara Ne Kadar Kaldı? Canlı Geri Sayım`,
       aciklama: `${de(i.ad)} iftara kaç dakika kaldı? ${i.ad} için canlı iftar ve sahur geri sayımı, bugünün akşam ezanı ve imsak saati.`,
       hero: L => `<section class="hero"><div class="wrap">${crumb(L, [['Ana sayfa', ''], ['İftara ne kadar kaldı?', 'iftara-ne-kadar-kaldi/'], [i.ad, null]])}<h1 style="text-align:center">${esc(i.ad)} İftara Ne Kadar Kaldı?</h1>${buyukSayac(i.ad)}</div></section>`,
       ekScript: sayacScript('../../', i.slug),
       govde: L => `<section class="section"><div class="wrap"><article class="article">
 <p>${de(i.ad)} Ramazan 2027'de ilk iftar 8 Şubat'ta saat <strong>${i.gunler[0][4]}</strong>, son iftar 8 Mart'ta <strong>${i.gunler[N - 1][4]}</strong>. 29 günlük tüm vakitler için <a href="${L('iftar-vakti/' + i.slug + '/')}">${i.ad} imsakiyesine</a> bakabilirsiniz.</p>
+${ilOzgun(i)}
 <p>İftar sofranız için bugünün önerisi: <a href="${L('menu/')}">günlük iftar ve sahur menüleri</a> · Oruç açarken: <a href="${L('dualar/iftar-duasi/')}">iftar duası</a></p>
 </article>
 <h2>Diğer iller</h2><div class="iller">${imsakiye.iller.filter(x => x !== i).map(x => `<a href="${L('iftara-ne-kadar-kaldi/' + x.slug + '/')}">${x.ad}</a>`).join('')}</div>
