@@ -40,10 +40,12 @@ jobs:
 
       - name: Yeni içeriği depoya kaydet
         if: github.event_name != 'push'
+        continue-on-error: true
         run: |
+          mkdir -p data/otomatik
           git config user.name "ramazanmenusu-bot"
           git config user.email "bot@ramazanmenusu.com"
-          git add data/otomatik data/konu-havuzu.json
+          git add -A data
           git diff --cached --quiet || (git commit -m "Otomatik içerik: $(date +%F)" && git push)
 
       - run: node scripts/build.js
