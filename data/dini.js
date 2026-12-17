@@ -64,55 +64,59 @@ const dualar = [
 // ---------------- ORUCU BOZAR MI ----------------
 // hukum: "bozmaz" | "bozar" | "duruma"
 const bozarmi = [
-{ slug: "unutarak-yemek-icmek", soru: "Unutarak yemek içmek orucu bozar mı?", hukum: "bozmaz", grup: "Yeme-içme",
+{ slug: "unutarak-yemek-icmek", pratik: "Hatırladığınız anda ağzınızdaki lokmayı çıkarın ve ağzınızı çalkalayın. Yanınızdaki birinin oruçlu olduğunu unutarak yemek yediğini görürseniz ona nazikçe hatırlatmanız tavsiye edilir. Sabahları alışkanlıkla çay demlemek gibi otomatik davranışlara karşı mutfakta küçük bir not bırakmak da işe yarar.", soru: "Unutarak yemek içmek orucu bozar mı?", hukum: "bozmaz", grup: "Yeme-içme",
   cevap: "Oruçlu olduğunu unutarak yiyen veya içen kişinin orucu bozulmaz. Hatırladığı anda ağzındakini çıkarıp yemeyi bırakmalı ve orucuna devam etmelidir." },
-{ slug: "imsaktan-sonra-yemek", soru: "İmsak vakti girdikten sonra yemek orucu bozar mı?", hukum: "bozar", grup: "Yeme-içme",
+{ slug: "imsaktan-sonra-yemek", pratik: "Sahur sofrasını imsaktan 45-60 dakika önce kurup son lokmayı imsaktan birkaç dakika önce bitirmek en güvenli yoldur. Telefonunuza imsaktan 10 dakika önce çalacak bir alarm kurabilirsiniz. Ezanı beklemek yerine imsak saatine bakın; imsak, sabah ezanından önce gelir.", soru: "İmsak vakti girdikten sonra yemek orucu bozar mı?", hukum: "bozar", grup: "Yeme-içme",
   cevap: "İmsak vaktinin girdiğini bilmeden ya da vaktin girmediğini sanarak yemeye devam eden kişi, sonradan vaktin girmiş olduğunu öğrenirse orucu bozulmuş olur. Bu durumda o günü yemeden içmeden geçirmesi ve sonra o orucu kaza etmesi gerekir.", ipucu: "İlinizin imsak vaktini <a href=\"{L:imsakiye/}\">imsakiye</a> sayfamızdan kontrol edin; sahuru imsaka birkaç dakika kala bitirmek en güvenlisidir." },
-{ slug: "vakit-girmeden-iftar-etmek", soru: "İftar vakti girdi sanıp erken orucu açmak orucu bozar mı?", hukum: "bozar", grup: "Yeme-içme",
+{ slug: "vakit-girmeden-iftar-etmek", pratik: "İftar saatini mutlaka bulunduğunuz il için kontrol edin; il merkezleri arasında bir saate yakın fark olabilir. Yolculukta veya başka bir şehirdeyken kendi ilinizin saatine göre değil, bulunduğunuz yerin vaktine göre iftar edin.", soru: "İftar vakti girdi sanıp erken orucu açmak orucu bozar mı?", hukum: "bozar", grup: "Yeme-içme",
   cevap: "Güneşin battığını zannederek iftar eden kişi, daha sonra güneşin henüz batmamış olduğunu öğrenirse orucu bozulmuş olur ve o günün orucunu kaza etmesi gerekir." },
-{ slug: "dis-fircalamak", soru: "Diş fırçalamak orucu bozar mı?", hukum: "duruma", grup: "Ağız ve diş",
+{ slug: "dis-fircalamak", pratik: "Oruçluyken dişleri macunsuz ya da çok az macunla fırçalamak, ağzı çalkalarken başı öne eğmek ve suyu yutmadan tükürmek riski azaltır. Ağız bakımının asıl kısmını sahurdan sonra ve iftardan sonra yapabilirsiniz; bu aynı zamanda ağız kokusunu da azaltır.", soru: "Diş fırçalamak orucu bozar mı?", hukum: "duruma", grup: "Ağız ve diş",
   cevap: "Diş fırçalamakla oruç bozulmaz. Ancak fırçalama sırasında diş macunu ya da su boğaza kaçarsa oruç bozulur ve kaza gerekir. Bu riski ortadan kaldırmak için oruçluyken dişleri macunsuz fırçalamak daha uygundur." },
-{ slug: "misvak-kullanmak", soru: "Misvak kullanmak orucu bozar mı?", hukum: "bozmaz", grup: "Ağız ve diş",
+{ slug: "misvak-kullanmak", pratik: "Misvak çubuğundan kopan lif parçacıklarını yutmamaya dikkat edin. Misvak, gün içinde ağız ferahlığını korumanın macun kullanmadan uygulanabilen pratik bir yoludur.", soru: "Misvak kullanmak orucu bozar mı?", hukum: "bozmaz", grup: "Ağız ve diş",
   cevap: "Misvak kullanmak orucu bozmaz. Peygamber Efendimizin oruçluyken de misvak kullandığı rivayet edilir." },
-{ slug: "agiz-calkalamak", soru: "Ağzı su ile çalkalamak orucu bozar mı?", hukum: "bozmaz", grup: "Ağız ve diş",
+{ slug: "agiz-calkalamak", pratik: "Ağzı çalkalarken gargara yapmayın, başınızı hafifçe öne eğin ve suyu hemen tükürün. Abdest alırken de ağza ve buruna verilen suyun boğaza kaçmamasına özen gösterin.", soru: "Ağzı su ile çalkalamak orucu bozar mı?", hukum: "bozmaz", grup: "Ağız ve diş",
   cevap: "Boğaza su kaçırmadan ağzı su ile çalkalamak orucu bozmaz. Abdest alırken de ağza ve buruna su verirken boğaza kaçmamasına dikkat etmek gerekir." },
-{ slug: "dis-tedavisi-dis-cektirmek", soru: "Diş çektirmek, dolgu yaptırmak orucu bozar mı?", hukum: "duruma", grup: "Ağız ve diş",
+{ slug: "dis-tedavisi-dis-cektirmek", pratik: "Mümkünse diş tedavisini iftardan sonraya planlayın; birçok diş kliniği Ramazan'da akşam randevusu verir. Acil bir tedavi gerekirse hekiminize oruçlu olduğunuzu söyleyin; gerekirse orucu erteleyip sonra kaza etmek dinen mümkündür.", soru: "Diş çektirmek, dolgu yaptırmak orucu bozar mı?", hukum: "duruma", grup: "Ağız ve diş",
   cevap: "Yalnızca diş tedavisi yaptırmak orucu bozmaz. Ancak tedavi sırasında boğaza su, kan veya ilaç gibi bir madde kaçarsa oruç bozulur ve kaza gerekir. Mümkünse tedaviyi iftardan sonraya planlamak daha rahat olur." },
-{ slug: "kusmak", soru: "Kusmak orucu bozar mı?", hukum: "duruma", grup: "Ağız ve diş",
+{ slug: "parfum-kolonya", pratik: "Parfümü ve kolonyayı yüzünüze yakın sıkmayın; spreyin buhar hâlinde ağza ve buruna kaçmaması için kollara veya kıyafete uygulayın. Tütsü ve buhur gibi dumanlı kokuları bilerek içinize çekmekten kaçının.", soru: "Parfüm ve kolonya orucu bozar mı?", hukum: "bozmaz", grup: "Cilt ve kozmetik",
+  cevap: "Diyanet'in açıklamasına göre koklanabilen şeyler orucu bozmaz; bu nedenle kolonya sürmek veya parfüm sıkmak da orucu bozmaz. Yalnızca ürünün ağza kaçmamasına dikkat etmek gerekir." },
+{ slug: "dis-kanamasi", pratik: "Diş eti kanaması yaşıyorsanız kanı yutmadan tükürün ve ağzınızı dikkatlice çalkalayın. Sık tekrarlayan diş eti kanaması bir diş eti hastalığının işareti olabilir; diş hekiminize görünün.", soru: "Diş eti kanaması orucu bozar mı?", hukum: "duruma", grup: "Ağız ve diş",
+  cevap: "Diş eti kanaması tek başına orucu bozmaz. Ancak çıkan kan, karıştığı tükürüğe eşit veya ondan fazlaysa ve yutulursa oruç bozulur ve kaza gerekir." },
+{ slug: "kusmak", pratik: "Mide bulantısı yaşıyorsanız iftar ve sahurda ağır, yağlı yiyeceklerden uzak durun ve porsiyonları küçültün. Sık tekrarlayan kusma vücudu susuz bırakabilir; bu durumda orucu açıp sıvı almak ve hekime başvurmak gerekir.", soru: "Kusmak orucu bozar mı?", hukum: "duruma", grup: "Ağız ve diş",
   cevap: "Kendiliğinden gelen kusma orucu bozmaz. Kişinin kendi isteğiyle ağız dolusu kusması hâlinde ise oruç bozulur ve kaza gerekir." },
-{ slug: "ruj-makyaj", soru: "Ruj ve makyaj orucu bozar mı?", hukum: "duruma", grup: "Cilt ve kozmetik",
+{ slug: "ruj-makyaj", pratik: "Dudak ürünlerini sürerken dudaklarınızı yalamamaya dikkat edin. Ruj yerine renksiz bir dudak koruyucu tercih etmek de oruçlu iken dudak kurumasına karşı işe yarar.", soru: "Ruj ve makyaj orucu bozar mı?", hukum: "duruma", grup: "Cilt ve kozmetik",
   cevap: "Makyaj yapmak ya da ruj sürmek tek başına orucu bozmaz. Ancak dudağa sürülen ruj, parlatıcı ve benzeri ürünler bilerek yalanır veya ağzın içine alınırsa oruca zarar verir; bu konuda dikkatli olmak gerekir." },
-{ slug: "krem-merhem-ilacli-bant", soru: "Krem, merhem veya ilaçlı bant kullanmak orucu bozar mı?", hukum: "bozmaz", grup: "Cilt ve kozmetik",
+{ slug: "krem-merhem-ilacli-bant", pratik: "Cilde sürülen ilaçlar ve nikotin içermeyen ilaçlı bantlar, hekiminizin önerdiği saatlerde kullanılabilir. Oruçta dudak ve cilt kuruluğu sık görülür; nemlendirici kullanmakta bir sakınca yoktur.", soru: "Krem, merhem veya ilaçlı bant kullanmak orucu bozar mı?", hukum: "bozmaz", grup: "Cilt ve kozmetik",
   cevap: "Deri üzerine sürülen krem ve merhemler ile cilde yapıştırılan ilaçlı bantlar orucu bozmaz." },
-{ slug: "goz-damlasi", soru: "Göz damlası orucu bozar mı?", hukum: "bozmaz", grup: "İlaç ve tedavi",
+{ slug: "goz-damlasi", pratik: "Damlatırken başınızı geriye yatırıp gözün iç köşesine hafifçe bastırırsanız, damlanın gözyaşı kanalından boğaza akması azalır. Ağızda acı tat hissetmek damlanın boğaza ulaştığını gösterebilir; bu nedenle mümkünse damlayı iftar ile sahur arasında kullanmak daha rahattır.", soru: "Göz damlası orucu bozar mı?", hukum: "bozmaz", grup: "İlaç ve tedavi",
   cevap: "Göz damlası orucu bozmaz." },
-{ slug: "kulak-damlasi", soru: "Kulak damlası orucu bozar mı?", hukum: "bozmaz", grup: "İlaç ve tedavi",
+{ slug: "kulak-damlasi", pratik: "Kulak damlasını hekiminizin önerdiği şekilde, başınızı yana yatırarak kullanın. Kulakta ağrı veya akıntı varsa oruç tutup tutmayacağınızı hekiminizle konuşun.", soru: "Kulak damlası orucu bozar mı?", hukum: "bozmaz", grup: "İlaç ve tedavi",
   cevap: "Kulak damlası orucu bozmaz. Diyanet'in açıklamasına göre kulak zarı delik olsa bile ilaç mideye ulaşmadığından oruç bozulmaz." },
-{ slug: "burun-damlasi-spreyi", soru: "Burun damlası ve burun spreyi orucu bozar mı?", hukum: "bozmaz", grup: "İlaç ve tedavi",
+{ slug: "burun-damlasi-spreyi", pratik: "Spreyi sıkarken başınızı öne eğin ve ilacı sert bir şekilde içinize çekmeyin; boğaza akan ilacı yutmayıp tükürün. Dekonjestan spreyleri birkaç günden uzun kullanmayın ve kullanım sıklığını hekiminize danışın.", soru: "Burun damlası ve burun spreyi orucu bozar mı?", hukum: "bozmaz", grup: "İlaç ve tedavi",
   cevap: "Diyanet'in açıklamasına göre burun damlası orucu bozmaz. Kullanırken ilacın boğaza akmamasına dikkat etmek iyi olur." },
-{ slug: "astim-spreyi", soru: "Astım spreyi (inhaler) orucu bozar mı?", hukum: "bozmaz", grup: "İlaç ve tedavi",
+{ slug: "astim-spreyi", pratik: "Astım ilaçlarınızın saatini Ramazan'dan önce hekiminizle gözden geçirin; bazı ilaçlar sahur ve iftar saatlerine kaydırılabilir. Nefes darlığı arttığında ilacınızı kullanmaktan asla vazgeçmeyin.", soru: "Astım spreyi (inhaler) orucu bozar mı?", hukum: "bozmaz", grup: "İlaç ve tedavi",
   cevap: "Astım hastalarının ağza püskürterek kullandığı ilaçlar orucu bozmaz. Ağır nefes darlığı çeken hastalar ise orucu erteleyip daha sonra kaza edebilir; iyileşme umudu yoksa fidye verilir.", saglik: true },
-{ slug: "igne-enjeksiyon", soru: "İğne olmak orucu bozar mı?", hukum: "duruma", grup: "İlaç ve tedavi",
+{ slug: "igne-enjeksiyon", pratik: "Hangi iğnenin tedavi, hangisinin besin amaçlı olduğundan emin değilseniz hekiminize veya eczacınıza sorun. Vitamin ve serum gibi besin amaçlı uygulamaları iftardan sonraya planlamak en kolay çözümdür.", soru: "İğne olmak orucu bozar mı?", hukum: "duruma", grup: "İlaç ve tedavi",
   cevap: "Tedavi amacıyla yapılan iğneler ve aşılar orucu bozmaz. Besin, gıda veya keyif verme amacı taşıyan iğneler ise (örneğin vitamin ya da gıda iğnesi) orucu bozar ve kaza gerekir." },
-{ slug: "insulin-ignesi", soru: "İnsülin iğnesi orucu bozar mı?", hukum: "bozmaz", grup: "İlaç ve tedavi",
+{ slug: "insulin-ignesi", pratik: "İnsülin dozu ve saatleri oruçta mutlaka yeniden düzenlenmelidir; bunu kendi başınıza yapmayın. Gün içinde kan şekerinizi ölçün ve titreme, terleme, bilinç bulanıklığı gibi belirtilerde orucu hemen açın.", soru: "İnsülin iğnesi orucu bozar mı?", hukum: "bozmaz", grup: "İlaç ve tedavi",
   cevap: "Şeker hastalarının kullandığı insülin iğnesi besin niteliği taşımadığı için orucu bozmaz. Ancak insülin kullanan diyabetlilerin oruç tutup tutmayacaklarına ve dozlarına mutlaka hekimleriyle birlikte karar vermesi gerekir.", saglik: true, ipucu: "Ayrıntılar için <a href=\"{L:rehber/diyabet-ve-oruc/}\">Diyabet ve oruç</a> rehberimize bakın." },
-{ slug: "kan-sekeri-olcmek", soru: "Kan şekeri ölçmek orucu bozar mı?", hukum: "bozmaz", grup: "İlaç ve tedavi",
+{ slug: "kan-sekeri-olcmek", pratik: "Özellikle öğleden sonra ve iftardan önceki saatlerde kan şekerinizi ölçmek, düşüşleri erken fark etmenizi sağlar. Hekiminizin size verdiği alt sınırın altına inildiğinde orucu açmak gerekir.", soru: "Kan şekeri ölçmek orucu bozar mı?", hukum: "bozmaz", grup: "İlaç ve tedavi",
   cevap: "Parmaktan kan şekeri ölçümü orucu bozmaz. Diyabetli bireyler gün içinde gerektiğinde ölçüm yapmaktan çekinmemelidir; kan şekeri düşüklüğü belirtilerinde orucu açmak gerekir.", saglik: true, ipucu: "Ayrıntılar için <a href=\"{L:rehber/diyabet-ve-oruc/}\">Diyabet ve oruç</a> rehberimize bakın." },
-{ slug: "serum-takmak", soru: "Serum takmak orucu bozar mı?", hukum: "bozar", grup: "İlaç ve tedavi",
+{ slug: "serum-takmak", pratik: "Hastanede serum takılması gerekiyorsa sağlığınız önceliklidir; tedaviyi ertelemeyin. O gün tutamadığınız orucu iyileştikten sonra kaza edebilirsiniz.", soru: "Serum takmak orucu bozar mı?", hukum: "bozar", grup: "İlaç ve tedavi",
   cevap: "Damardan serum ya da gıda sıvısı verilmesi orucu bozar ve kaza gerekir." },
-{ slug: "asi-olmak", soru: "Aşı olmak orucu bozar mı?", hukum: "duruma", grup: "İlaç ve tedavi",
+{ slug: "asi-olmak", pratik: "Aşı randevunuzu iftardan sonraya almak isterseniz birçok aile sağlığı merkezi ve hastane bu konuda esneklik sağlayabilir. Aşı sonrası halsizlik veya ateş olursa orucu açıp dinlenmekte dinen bir sakınca yoktur.", soru: "Aşı olmak orucu bozar mı?", hukum: "duruma", grup: "İlaç ve tedavi",
   cevap: "Besin değeri taşımayan, iğne ile yapılan aşılar orucu bozmaz. Ağız yoluyla alınan aşılar ise orucu bozar ve kaza gerekir." },
-{ slug: "kan-vermek-kan-tahlili", soru: "Kan vermek veya kan tahlili yaptırmak orucu bozar mı?", hukum: "bozmaz", grup: "İlaç ve tedavi",
+{ slug: "kan-vermek-kan-tahlili", pratik: "Kan bağışından sonra baş dönmesi ve halsizlik görülebilir; bu yüzden bağışı iftardan sonraya planlamak ve bol sıvı almak daha güvenlidir. Aç karnına yapılması gereken tahliller için oruçlu olmanız avantaj sağlayabilir.", soru: "Kan vermek veya kan tahlili yaptırmak orucu bozar mı?", hukum: "bozmaz", grup: "İlaç ve tedavi",
   cevap: "Oruçlu iken kan vermek ya da tahlil için kan aldırmak orucu bozmaz. Buna karşılık vücuda kan nakli yapılması (kan almak) gıda alma kapsamında değerlendirildiği için orucu bozar ve kaza gerekir.", ipucu: "Kan verecekseniz halsizlik yaşamamak için iftardan sonrasını tercih etmeniz daha rahat olabilir." },
-{ slug: "anestezi-narkoz", soru: "Anestezi (narkoz) orucu bozar mı?", hukum: "duruma", grup: "İlaç ve tedavi",
+{ slug: "anestezi-narkoz", pratik: "Planlı bir ameliyatınız varsa tarihini hekiminizle konuşun. Ameliyat ve sonrasındaki iyileşme döneminde tutulamayan oruçlar daha sonra kaza edilir.", soru: "Anestezi (narkoz) orucu bozar mı?", hukum: "duruma", grup: "İlaç ve tedavi",
   cevap: "Lokal (bölgesel uyuşturma amaçlı yerel) anestezi orucu bozmaz. Bölgesel ve genel anestezide damardan serum verildiği için oruç bozulur ve kaza gerekir." },
-{ slug: "endoskopi-kolonoskopi", soru: "Endoskopi ve kolonoskopi orucu bozar mı?", hukum: "duruma", grup: "İlaç ve tedavi",
+{ slug: "endoskopi-kolonoskopi", pratik: "Bu işlemler için genellikle önceden açlık ve bağırsak hazırlığı gerekir; işlemi Ramazan sonrasına planlamak mümkünse daha kolaydır. Acil durumlarda işlemi ertelemeyin.", soru: "Endoskopi ve kolonoskopi orucu bozar mı?", hukum: "duruma", grup: "İlaç ve tedavi",
   cevap: "Bu işlemlerde genellikle cihazla birlikte su verildiği için oruç bozulur ve kaza gerekir. Sindirim sistemine su, yağ veya gıda niteliğinde bir madde verilmezse oruç bozulmaz." },
-{ slug: "denize-girmek-yuzmek-dus", soru: "Denize girmek, yüzmek veya duş almak orucu bozar mı?", hukum: "duruma", grup: "Günlük hayat",
+{ slug: "denize-girmek-yuzmek-dus", pratik: "Oruçluyken yüzecekseniz başınızı suya sokmamaya ve su yutmamaya özen gösterin. Uzun süreli ve yorucu yüzme susuzluğu artırır; yüzmeyi iftardan sonraya almak daha sağlıklıdır.", soru: "Denize girmek, yüzmek veya duş almak orucu bozar mı?", hukum: "duruma", grup: "Günlük hayat",
   cevap: "Ağız ve burundan mideye su kaçmadıkça yüzmek, denize girmek veya duş almak orucu bozmaz. Ancak yüzerken su yutmaktan kaçınmak zor olduğu için ihtiyatlı davranmak daha uygundur." },
-{ slug: "sigara-icmek", soru: "Sigara içmek orucu bozar mı?", hukum: "bozar", grup: "Günlük hayat",
+{ slug: "sigara-icmek", pratik: "Sigarayı bırakmak isteyenler için Ramazan iyi bir başlangıç olabilir: Gün boyu zaten içilmeyen sigarayı iftardan sonra da azaltmayı hedefleyin. Sigara bırakma desteği için ALO 171 hattını arayabilirsiniz.", soru: "Sigara içmek orucu bozar mı?", hukum: "bozar", grup: "Günlük hayat",
   cevap: "Sigara, nargile ve benzeri tütün kökenli dumanlı maddeler oruç yasakları kapsamındadır; oruçluyken içmek orucu bozar ve kaza gerekir.", ipucu: "Ramazan, sigarayı azaltmak ya da bırakmak için iyi bir fırsat olabilir; destek için ALO 171 Sigara Bırakma Danışma Hattı'nı arayabilirsiniz." },
-{ slug: "cunup-olarak-oruc-tutmak", soru: "Cünüp olarak oruç tutulur mu, oruç bozulur mu?", hukum: "bozmaz", grup: "Günlük hayat",
+{ slug: "cunup-olarak-oruc-tutmak", pratik: "Sahura cünüp olarak kalkan kişi önce sahurunu yapıp imsaktan sonra gusledebilir. Gusül sırasında ağız ve burna verilen suyun boğaza kaçmamasına dikkat edin.", soru: "Cünüp olarak oruç tutulur mu, oruç bozulur mu?", hukum: "bozmaz", grup: "Günlük hayat",
   cevap: "Cünüplük oruç tutmaya engel değildir ve orucu bozmaz. Ancak namaz vaktini kaçırmamak için guslü geciktirmemek gerekir. Uykuda ihtilam olmak (rüyada boşalma) da orucu bozmaz." }
 ];
 
@@ -194,4 +198,14 @@ const takvim = [
   ["2027-03-09", "Ramazan Bayramı (9-11 Mart)"]
 ];
 
-module.exports = { dualar, bozarmi, tarihler, takvim, KAYNAK_ORUC };
+
+// "Bozar mı" sayfalarının ortak bilgilendirme bölümü
+const genelOlcu = `<h2>Orucu bozan şeylerin genel ölçüsü</h2>
+<p>Diyanet İşleri Başkanlığı'nın açıklamalarına göre kural olarak orucu bozan şeyler, vücuda normal yollarla (ağız ve burun gibi) giren yiyecek, içecek, ilaç gibi maddeler ile cinsel ilişkidir. Deri yoluyla emilen ilaçlar, koklanan güzel kokular veya besin niteliği taşımayan tıbbi uygulamalar ise genellikle orucu bozmaz. Unutarak yapılan şeyler orucu bozmaz; asıl belirleyici olan, kişinin bilerek ve isteyerek hareket edip etmediğidir.</p>
+<h2>Kaza mı, keffaret mi?</h2>
+<p><strong>Kaza</strong>, bozulan veya tutulamayan bir orucun yerine Ramazan'dan sonra bir gün oruç tutmaktır. Hata ile (örneğin vakit girmedi sanarak) ya da hastalık gibi bir mazeret nedeniyle bozulan oruçlar için yalnızca kaza gerekir.</p>
+<p><strong>Keffaret</strong> ise Ramazan orucunu meşru bir mazeret olmaksızın, bilerek ve isteyerek yiyip içerek veya cinsel ilişkiyle bozmanın karşılığıdır. Keffaret, bozulan günün kazasına ek olarak 60 gün aralıksız oruç tutmaktır; buna gücü yetmeyen kişi 60 yoksulu doyurur.</p>
+<h2>Kimler oruç tutmayabilir?</h2>
+<p>Hastalar, yolcular, hamile ve emziren kadınlar gibi oruç tutmakta zorlananlara dinen ruhsat tanınmıştır; mazeret ortadan kalkınca tutulamayan oruçlar kaza edilir. İyileşme umudu olmayan hastalar ve oruç tutamayacak kadar yaşlı olanlar ise tutamadıkları her gün için <strong>fidye</strong> verirler. Sağlık durumunuz oruç tutmanıza engel olabilecekse kararı hekiminizle birlikte verin.</p>`;
+
+module.exports = { dualar, bozarmi, tarihler, takvim, KAYNAK_ORUC, genelOlcu };

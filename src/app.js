@@ -138,6 +138,16 @@
   var tr = document.querySelector('tr[data-i="' + bi + '"]');
   if (tr) tr.classList.add('today');
 
+  // Ramazan'da ana sayfadaki menüyü bugünün menüsüyle değiştir
+  if (D.menuler && bi >= 0 && bi < D.menuler.length && document.getElementById('gunun-menusu')) {
+    var m = D.menuler[bi], kok = document.getElementById('gunun-menusu');
+    el('gm-baslik').textContent = "Bugünün menüsü · Ramazan'ın " + m.g + '. günü: ' + m.b;
+    el('gm-link').href = D.prefix + 'menu/' + m.g + '-gun/' + D.idx;
+    var v = kok.querySelectorAll('.menu-list .v'); [m.i.corba, m.i.ana, m.i.yan, m.i.tatli].forEach(function (t, j) { if (v[j]) v[j].textContent = t; });
+    var sl = kok.querySelector('.sahur-list'); if (sl) { sl.innerHTML = ''; m.s.forEach(function (t) { var li = document.createElement('li'); li.textContent = t; sl.appendChild(li); }); }
+    el('gm-oneri-b').textContent = 'Günün önerisi: ' + m.o.baslik; el('gm-oneri-m').textContent = m.o.metin;
+  }
+
   // Bugünün menüsü bağlantısı
   var bm = el('bugun-menu');
   if (bm && bi >= 0 && bi < D.tarihler.length) {

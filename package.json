@@ -3,8 +3,8 @@
   "version": "1.0.0",
   "description": "ramazanmenusu.com statik site üreticisi",
   "scripts": {
-    "build": "node scripts/build.js",
-    "onizleme": "PREVIEW=1 node scripts/build.js",
+    "build": "node scripts/il-gorselleri.js && node scripts/build.js",
+    "onizleme": "node scripts/il-gorselleri.js && PREVIEW=1 node scripts/build.js",
     "vakit": "node scripts/vakit-hesapla.js",
     "icerik": "node scripts/icerik-uret.js"
   },
@@ -12,7 +12,8 @@
   "author": "",
   "license": "ISC",
   "dependencies": {
-    "adhan": "^4.4.6"
+    "adhan": "^4.4.6",
+    "sharp": "^0.35.6"
   },
   "devDependencies": {
     "@fontsource/amiri": "^5.3.1",

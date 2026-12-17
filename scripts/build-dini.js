@@ -4,8 +4,8 @@ const fs = require('fs');
 const path = require('path');
 
 module.exports = function (ctx) {
-  const { ilOzgun, sayfa, esc, de, pzr, gunTarih, imsakiye, N, KADIR_IDX, IDX, SITE, faqSchema, crumbSchema, sssHtml, OUT, ROOT, dini, IL } = ctx;
-  const { dualar, bozarmi, tarihler, takvim, KAYNAK_ORUC } = dini;
+  const { fotoHero, ILFOTO, ilOzgun, sayfa, esc, de, pzr, gunTarih, imsakiye, N, KADIR_IDX, IDX, SITE, faqSchema, crumbSchema, sssHtml, OUT, ROOT, dini, IL } = ctx;
+  const { dualar, bozarmi, tarihler, takvim, KAYNAK_ORUC, genelOlcu } = dini;
   const doldur = (html, L) => html.replace(/\{L:([^}]*)\}/g, (_, p) => L(p));
   const HK = { bozmaz: 'Bozmaz', bozar: 'Bozar', duruma: 'Duruma göre' };
   const hk = h => `<span class="hk hk-${h}">${HK[h]}</span>`;
@@ -73,7 +73,9 @@ ${d.kaynakNot ? `<p class="kaynak">Kaynak: <a href="${KAYNAK_ORUC.url}" rel="noo
       hero: L => `<section class="hero"><div class="wrap">${crumb(L, [['Ana sayfa', ''], ['Orucu bozar mı?', 'orucu-bozar-mi/'], [b.grup, null]])}<span class="eyebrow">${esc(b.grup)}</span><h1 style="max-width:820px">${esc(b.soru)}</h1><p>${hk(b.hukum)}</p></div></section>`,
       govde: L => `<section class="section"><div class="wrap"><article class="article">
 <div class="cevap-kutu ${b.hukum}"><strong>${kisaYanit}</strong> ${esc(b.cevap)}</div>
+${b.pratik ? `<h2>Pratik öneriler</h2><p>${esc(b.pratik)}</p>` : ''}
 ${b.ipucu ? `<p>${doldur(b.ipucu, L)}</p>` : ''}
+${genelOlcu}
 ${b.saglik ? `<p class="uyari">Sağlık durumunuz oruç tutmanıza engel olabilir. Kronik hastalığınız varsa oruç tutup tutmamaya hekiminizle birlikte karar verin.</p>` : ''}
 <p class="kaynak">Kaynak: <a href="${KAYNAK_ORUC.url}" rel="noopener">${esc(KAYNAK_ORUC.ad)}</a>. Farklı mezheplerde farklı görüşler bulunabilir; ayrıntı için Diyanet'in ALO 190 hattına başvurabilirsiniz.</p>
 </article>
@@ -114,7 +116,7 @@ ${b.saglik ? `<p class="uyari">Sağlık durumunuz oruç tutmanıza engel olabili
 
   // ================= İFTARA NE KADAR KALDI =================
   const ILLER_MIN = imsakiye.iller.map(i => ({ s: i.slug, a: i.ad, la: i.lat, lo: i.lng }));
-  const sayacScript = (p, sabit) => `<script>window.SAYAC=${JSON.stringify({ iller: ILLER_MIN, sabit: sabit || null, prefix: p, idx: IDX, baslangic: imsakiye.meta.baslangic, gun: N })}</script><script src="${p}assets/adhan.min.js" defer></script><script src="${p}assets/sayac.js" defer></script>`;
+  const sayacScript = (p, sabit) => `<script>window.SAYAC=${JSON.stringify({ fotolar: ILFOTO, iller: ILLER_MIN, sabit: sabit || null, prefix: p, idx: IDX, baslangic: imsakiye.meta.baslangic, gun: N })}</script><script src="${p}assets/adhan.min.js" defer></script><script src="${p}assets/sayac.js" defer></script>`;
   const buyukSayac = (sabitAd) => `<div class="buyuk-sayac" id="buyuk-sayac">
 <div class="il-satir"><label class="sr" for="bs-il">İl seçin</label><select id="bs-il"></select><button class="konum" id="bs-konum" type="button">📍 Konumumu kullan</button></div>
 <p class="etiket" id="bs-etiket">${sabitAd ? esc(de(sabitAd)) + ' iftara kalan süre' : 'İftara kalan süre'}</p>
@@ -146,7 +148,7 @@ ${b.saglik ? `<p class="uyari">Sağlık durumunuz oruç tutmanıza engel olabili
       yol: `iftara-ne-kadar-kaldi/${i.slug}/`, aktif: 'sayac',
       baslik: `${i.ad} İftara Ne Kadar Kaldı? Canlı Geri Sayım`,
       aciklama: `${de(i.ad)} iftara kaç dakika kaldı? ${i.ad} için canlı iftar ve sahur geri sayımı, bugünün akşam ezanı ve imsak saati.`,
-      hero: L => `<section class="hero"><div class="wrap">${crumb(L, [['Ana sayfa', ''], ['İftara ne kadar kaldı?', 'iftara-ne-kadar-kaldi/'], [i.ad, null]])}<h1 style="text-align:center">${esc(i.ad)} İftara Ne Kadar Kaldı?</h1>${buyukSayac(i.ad)}</div></section>`,
+      hero: L => fotoHero(`<section class="hero"><div class="wrap">${crumb(L, [['Ana sayfa', ''], ['İftara ne kadar kaldı?', 'iftara-ne-kadar-kaldi/'], [i.ad, null]])}<h1 style="text-align:center">${esc(i.ad)} İftara Ne Kadar Kaldı?</h1>${buyukSayac(i.ad)}</div></section>`, i.slug, '../../'),
       ekScript: sayacScript('../../', i.slug),
       govde: L => `<section class="section"><div class="wrap"><article class="article">
 <p>${de(i.ad)} Ramazan 2027'de ilk iftar 8 Şubat'ta saat <strong>${i.gunler[0][4]}</strong>, son iftar 8 Mart'ta <strong>${i.gunler[N - 1][4]}</strong>. 29 günlük tüm vakitler için <a href="${L('iftar-vakti/' + i.slug + '/')}">${i.ad} imsakiyesine</a> bakabilirsiniz.</p>

@@ -48,7 +48,7 @@ jobs:
           git add -A data
           git diff --cached --quiet || (git commit -m "Otomatik içerik: $(date +%F)" && git push)
 
-      - run: node scripts/build.js
+      - run: npm run build
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

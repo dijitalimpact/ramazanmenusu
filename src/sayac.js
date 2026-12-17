@@ -41,6 +41,11 @@
 
   function ilSec(il, kaynak) {
     aktif = il; sec.value = il.s;
+    var hero = document.querySelector('.hero');
+    if (hero && !S.sabit) {
+      if ((S.fotolar || []).indexOf(il.s) > -1) { hero.classList.add('hero-foto'); hero.style.setProperty('--foto', "url('" + S.prefix + 'assets/iller/' + il.s + ".webp')"); }
+      else { hero.classList.remove('hero-foto'); hero.style.removeProperty('--foto'); }
+    }
     $('bs-etiket').textContent = DE(il.a) + ' iftara kalan süre';
     $('bs-not').textContent = kaynak === 'konum' ? 'Konumunuza en yakın il: ' + il.a + '. Vakitler il merkezine göredir.' : '';
     ciz();

@@ -195,7 +195,19 @@ fs.copyFileSync(path.join(ROOT, 'src/sayac.js'), path.join(OUT, 'assets/sayac.js
 fs.copyFileSync(path.join(ROOT, 'src/og.png'), path.join(OUT, 'og.png'));
 fs.writeFileSync(path.join(OUT, 'favicon.svg'), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#16213a"/>${LOGO.replace(/<\/?svg[^>]*>/g, '')}</svg>`);
 
-const ctx = { ilOzgun, IL_STAT, sureYaz, sayfa, esc, de, pzr, gunTarih, imsakiye, N, KADIR_IDX, IDX, SITE, faqSchema, crumbSchema, sssHtml, OUT, ROOT, dini, IL };
+// İl fotoğrafları (scripts/il-gorselleri.js tarafından hazırlanır)
+const ILFOTO_DIR = path.join(ROOT, '.cache/iller');
+const ILFOTO = fs.existsSync(ILFOTO_DIR) ? fs.readdirSync(ILFOTO_DIR).filter(f => f.endsWith('.webp')).map(f => f.replace('.webp', '')) : [];
+const ILFOTO_KREDI = (() => { try { return require('../data/il-gorselleri.json'); } catch (e) { return {}; } })();
+if (ILFOTO.length) { fs.mkdirSync(path.join(OUT, 'assets/iller'), { recursive: true }); ILFOTO.forEach(s => fs.copyFileSync(path.join(ILFOTO_DIR, s + '.webp'), path.join(OUT, 'assets/iller', s + '.webp'))); }
+const fotoHero = (html, slug, p) => {
+  if (!ILFOTO.includes(slug)) return html;
+  const k = ILFOTO_KREDI[slug];
+  return html.replace('<section class="hero">', `<section class="hero hero-foto" style="--foto:url('${p}assets/iller/${slug}.webp')">`)
+    .replace(/<\/div><\/section>\s*$/, `</div>${k ? `<p class="foto-kredi">Fotoğraf: ${esc(k.yazar || '')}${k.kaynak ? ' / ' + esc(k.kaynak) : ''}</p>` : ''}</section>`);
+};
+
+const ctx = { fotoHero, ILFOTO, ilOzgun, IL_STAT, sureYaz, sayfa, esc, de, pzr, gunTarih, imsakiye, N, KADIR_IDX, IDX, SITE, faqSchema, crumbSchema, sssHtml, OUT, ROOT, dini, IL };
 require('./build-dini.js')(ctx);
 
 // ---------- ana sayfa ----------
@@ -215,12 +227,12 @@ require('./build-dini.js')(ctx);
 </div>
 ${sayacKart(true)}
 </div></section>`,
-    ekScript: rmData(''),
+    ekScript: rmData('', { menuler: menuler.map(m => ({ g: m.gun, b: m.baslik, i: m.iftar, s: m.sahur, o: m.oneri })) }),
     govde: L => `
-<section class="section"><div class="wrap">
-  <div class="section-head"><h2>Ramazan'ın 1. günü: ${esc(m1.baslik)}</h2><a href="${L('menu/1-gun/')}">Tarif ve öneriyle birlikte →</a></div>
+<section class="section" id="gunun-menusu"><div class="wrap">
+  <div class="section-head"><h2 id="gm-baslik">Ramazan'ın 1. günü: ${esc(m1.baslik)}</h2><a id="gm-link" href="${L('menu/1-gun/')}">Tarif ve öneriyle birlikte →</a></div>
   ${menuBoard(m1)}
-  <div class="oneri"><h3>Günün önerisi: ${esc(m1.oneri.baslik)}</h3><p>${esc(m1.oneri.metin)}</p></div>
+  <div class="oneri"><h3 id="gm-oneri-b">Günün önerisi: ${esc(m1.oneri.baslik)}</h3><p id="gm-oneri-m">${esc(m1.oneri.metin)}</p></div>
 </div></section>
 
 
@@ -270,7 +282,7 @@ for (const il of imsakiye.iller) {
     baslik: `${il.ad} İftar Vakti 2027 – İmsakiye, Sahur Saati`,
     aciklama: `${de(il.ad)} iftar saat kaçta? ${il.ad} Ramazan 2027 imsakiyesi: ilk gün imsak ${g0[0]}, iftar ${g0[4]}. 29 günlük imsak, iftar ve namaz vakitleri tablosu.`,
     schema: [faqSchema(sss), crumbSchema([['Ana sayfa', ''], ['İmsakiye', 'imsakiye/'], [`${il.ad} iftar vakti`, `iftar-vakti/${il.slug}/`]])],
-    hero: `<section class="hero"><div class="wrap hero-grid">
+    hero: fotoHero(`<section class="hero"><div class="wrap hero-grid">
 <div>
 <div class="breadcrumb"><a href="../../${IDX}">Ana sayfa</a> › <a href="../../imsakiye/${IDX}">İmsakiye</a> › ${il.ad}</div>
 <h1>${il.ad} İftar Vakti ve İmsakiye 2027</h1>
@@ -279,7 +291,7 @@ for (const il of imsakiye.iller) {
 <p style="font-size:.85rem;color:#a99f87;margin:6px 0 0">Ramazan'ın 1. günü, 8 Şubat 2027</p>
 </div>
 ${sayacKart(false, il.ad)}
-</div></section>`,
+</div></section>`, il.slug, '../../'),
     ekScript: rmData('../../', { sabit: il.slug }),
     govde: L => `
 <section class="section"><div class="wrap">
