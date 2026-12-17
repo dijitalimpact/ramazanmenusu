@@ -1,0 +1,62 @@
+name: İçerik üret ve yayınla
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 3 * * *"   # Her gün 06:17 (Türkiye saati) yeni yazı
+  workflow_dispatch:
+    inputs:
+      adet:
+        description: "Üretilecek yazı sayısı"
+        default: "1"
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      HAS_KEY: ${{ secrets.ANTHROPIC_API_KEY != '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm ci
+
+      - name: Yeni içerik üret
+        if: github.event_name != 'push' && env.HAS_KEY == 'true'
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: node scripts/icerik-uret.js ${{ github.event.inputs.adet || '1' }}
+
+      - name: Yeni içeriği depoya kaydet
+        if: github.event_name != 'push'
+        run: |
+          git config user.name "ramazanmenusu-bot"
+          git config user.email "bot@ramazanmenusu.com"
+          git add data/otomatik data/konu-havuzu.json
+          git diff --cached --quiet || (git commit -m "Otomatik içerik: $(date +%F)" && git push)
+
+      - run: node scripts/build.js
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
