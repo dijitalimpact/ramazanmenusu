@@ -22,7 +22,21 @@ const otoDir = path.join(ROOT, 'data/otomatik');
 const yazilarOto = fs.existsSync(otoDir)
   ? fs.readdirSync(otoDir).filter(f => f.endsWith('.json')).sort().map(f => JSON.parse(fs.readFileSync(path.join(otoDir, f), 'utf8')))
   : [];
-const yazilar = [...yazilarElle, ...yazilarOto.filter(y => !yazilarElle.some(e => e.slug === y.slug))];
+// Tarihli yazılar: data/yazilar-planli/*.js — yalnızca yayın tarihi gelenler (Türkiye saatiyle) yayınlanır
+const BUGUN_TR = process.env.BUGUN || new Date(Date.now() + 3 * 3600e3).toISOString().slice(0, 10);
+const planliDir = path.join(ROOT, 'data/yazilar-planli');
+const yazilarPlanli = fs.existsSync(planliDir) ? fs.readdirSync(planliDir).filter(f => f.endsWith('.js')).sort().flatMap(f => require(path.join(planliDir, f))) : [];
+const yayinda = y => !y.tarih || y.tarih <= BUGUN_TR;
+const tumYazilar = [...yazilarElle];
+for (const y of [...yazilarPlanli, ...yazilarOto]) if (!tumYazilar.some(e => e.slug === y.slug)) tumYazilar.push(y);
+const yazilar = tumYazilar.filter(yayinda);
+const bekleyen = tumYazilar.filter(y => !yayinda(y)).sort((a, b) => a.tarih.localeCompare(b.tarih));
+// Henüz yayınlanmamış yazılara verilen bağlantıları, yazı yayınlanana kadar düz metne çevir
+const bekleyenSlug = new Set(bekleyen.map(y => y.slug));
+const linkTemizle = html => html.replace(/<a href="(?:\.\.\/)+(?:rehber\/)?([a-z0-9-]+)\/"[^>]*>(.*?)<\/a>/g, (m, slug, txt) => bekleyenSlug.has(slug) ? txt : m);
+for (const y of yazilar) y.govde = linkTemizle(y.govde);
+// En yeni yazılar önce (ana sayfa ve rehber listesi için)
+const yaziSirali = [...yazilar].sort((a, b) => (b.tarih || '2026-12-17').localeCompare(a.tarih || '2026-12-17'));
 
 // ---------- yardımcılar ----------
 const AYLAR = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
@@ -263,7 +277,7 @@ ${sayacKart(true)}
 
 <section class="section"><div class="wrap">
   <div class="section-head"><h2>Oruçta sağlıklı beslenme rehberi</h2><a href="${L('rehber/')}">Tüm yazılar →</a></div>
-  <div class="grid g3">${yazilar.slice(0, 6).map(y => `<a class="card" href="${L('rehber/' + y.slug + '/')}"><span class="ikon">${IL.ikon[IL.kategoriIkon[y.kategori] || 'fener']}</span><span class="tag">${esc(y.kategori)}</span><h3>${esc(y.baslik)}</h3><p>${esc(y.ozet)}</p></a>`).join('')}</div>
+  <div class="grid g3">${yaziSirali.slice(0, 6).map(y => `<a class="card" href="${L('rehber/' + y.slug + '/')}"><span class="ikon">${IL.ikon[IL.kategoriIkon[y.kategori] || 'fener']}</span><span class="tag">${esc(y.kategori)}</span><h3>${esc(y.baslik)}</h3><p>${esc(y.ozet)}</p></a>`).join('')}</div>
 </div></section>
 
 <section class="section alt"><div class="wrap">
@@ -398,7 +412,7 @@ sayfa({
   baslik: 'Ramazan Sağlık Rehberi – Sahur ve İftarda Sağlıklı Beslenme',
   aciklama: 'Sahurda ne yemeli, iftarda mideyi ne rahatsız etmez, ramazanda su tüketimi, reflü, diyabet ve oruç. Oruçta sağlıklı beslenme rehberi.',
   hero: `<section class="hero"><div class="wrap"><span class="eyebrow">Sağlık rehberi</span><h1>Oruçta Sağlıklı Beslenme</h1><p class="lead">Sahurda tok kalmanın yolları, iftarda mideyi yormayan seçimler ve özel durumlar için pratik bilgiler.</p></div></section>`,
-  govde: L => `<section class="section"><div class="wrap"><div class="grid g3">${yazilar.map(y => `<a class="card" href="${L('rehber/' + y.slug + '/')}"><span class="ikon">${IL.ikon[IL.kategoriIkon[y.kategori] || 'fener']}</span><span class="tag">${esc(y.kategori)}</span><h3>${esc(y.baslik)}</h3><p>${esc(y.ozet)}</p></a>`).join('')}</div></div></section>`
+  govde: L => `<section class="section"><div class="wrap"><div class="grid g3">${yaziSirali.map(y => `<a class="card" href="${L('rehber/' + y.slug + '/')}"><span class="ikon">${IL.ikon[IL.kategoriIkon[y.kategori] || 'fener']}</span><span class="tag">${esc(y.kategori)}</span><h3>${esc(y.baslik)}</h3><p>${esc(y.ozet)}</p></a>`).join('')}</div></div></section>`
 });
 
 yazilar.forEach(y => {
@@ -468,7 +482,8 @@ ${AYAR.iletisim ? `<h2>İletişim</h2><p>Sorularınız için: ${esc(AYAR.iletisi
 }
 fs.writeFileSync(path.join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
 const bugun = new Date().toISOString().slice(0, 10);
-fs.writeFileSync(path.join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[...new Set(sitemap)].map(u => `<url><loc>${u}</loc><lastmod>${bugun}</lastmod></url>`).join('\n')}\n</urlset>\n`);
+const yaziTarih = Object.fromEntries(yazilar.filter(y => y.tarih).map(y => [`${SITE}/rehber/${y.slug}/`, y.tarih]));
+fs.writeFileSync(path.join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[...new Set(sitemap)].map(u => `<url><loc>${u}</loc><lastmod>${yaziTarih[u] || bugun}</lastmod></url>`).join('\n')}\n</urlset>\n`);
 fs.writeFileSync(path.join(OUT, 'CNAME'), 'ramazanmenusu.com\n');
 
-console.log(`✓ ${[...new Set(sitemap)].length} sayfa üretildi → ${path.relative(ROOT, OUT)}/ (${yazilar.length} yazı, ${yazilarOto.length} otomatik)`);
+console.log(`✓ ${[...new Set(sitemap)].length} sayfa üretildi → ${path.relative(ROOT, OUT)}/ (${yazilar.length} yazı yayında, ${bekleyen.length} yazı sırada${bekleyen[0] ? ', sıradaki: ' + bekleyen[0].tarih + ' ' + bekleyen[0].slug : ''})`);

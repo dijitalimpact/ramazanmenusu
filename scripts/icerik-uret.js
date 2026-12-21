@@ -76,7 +76,8 @@ Yanıtın YALNIZCA şu biçimde bir JSON dizisi olsun:
   if (!API_KEY) { console.error('ANTHROPIC_API_KEY tanımlı değil.'); process.exit(1); }
   fs.mkdirSync(OTO, { recursive: true });
   let havuz = JSON.parse(fs.readFileSync(HAVUZ, 'utf8'));
-  const elle = require('../data/yazilar.js').map(y => y.slug);
+  const planliDir = path.join(ROOT, 'data/yazilar-planli');
+  const elle = require('../data/yazilar.js').map(y => y.slug).concat(fs.existsSync(planliDir) ? fs.readdirSync(planliDir).filter(f => f.endsWith('.js')).flatMap(f => require(path.join(planliDir, f)).map(y => y.slug)) : []);
   const yazilmis = new Set([...elle, ...fs.readdirSync(OTO).filter(f => f.endsWith('.json')).map(f => f.replace(/^\d{4}-\d{2}-\d{2}-/, '').replace(/\.json$/, ''))]);
 
   let bekleyen = havuz.filter(k => !yazilmis.has(k.slug));
