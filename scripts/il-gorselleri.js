@@ -16,4 +16,17 @@ const iller = require('../data/imsakiye-2027.json').iller.map(i => i.slug);
     n++;
   }
   console.log(`✓ ${n} il fotoğrafı hazır`);
+  // Tarif fotoğrafları: src/tarifler/{gün}.jpg -> .cache/tarifler/{gün}.webp
+  const TS = path.join(ROOT, 'src/tarifler'), TO = path.join(ROOT, '.cache/tarifler');
+  fs.mkdirSync(TO, { recursive: true });
+  let t = 0;
+  if (fs.existsSync(TS)) for (const f of fs.readdirSync(TS)) {
+    const m = f.toLowerCase().match(/^(\d{1,2})\.(jpe?g|png|webp)$/);
+    if (!m || +m[1] < 1 || +m[1] > 29) continue;
+    const hedef = path.join(TO, +m[1] + '.webp');
+    if (!(fs.existsSync(hedef) && fs.statSync(hedef).mtimeMs > fs.statSync(path.join(TS, f)).mtimeMs))
+      await sharp(path.join(TS, f)).rotate().resize({ width: 1200, height: 900, fit: 'cover', withoutEnlargement: true }).webp({ quality: 75 }).toFile(hedef);
+    t++;
+  }
+  console.log(`✓ ${t} tarif fotoğrafı hazır`);
 })().catch(e => { console.error(e); process.exit(1); });

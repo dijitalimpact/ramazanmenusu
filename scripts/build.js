@@ -207,6 +207,13 @@ const fotoHero = (html, slug, p) => {
     .replace(/<\/div><\/section>\s*$/, `</div>${k ? `<p class="foto-kredi">Fotoğraf: ${esc(k.yazar || '')}${k.kaynak ? ' / ' + esc(k.kaynak) : ''}</p>` : ''}</section>`);
 };
 
+// Tarif fotoğrafları
+const TFOTO_DIR = path.join(ROOT, '.cache/tarifler');
+const TFOTO = fs.existsSync(TFOTO_DIR) ? fs.readdirSync(TFOTO_DIR).filter(f => f.endsWith('.webp')).map(f => +f.replace('.webp', '')) : [];
+if (TFOTO.length) { fs.mkdirSync(path.join(OUT, 'assets/tarifler'), { recursive: true }); TFOTO.forEach(n => fs.copyFileSync(path.join(TFOTO_DIR, n + '.webp'), path.join(OUT, 'assets/tarifler', n + '.webp'))); }
+// "1 sa 15 dk (ıslatma hariç)" -> PT1H15M
+const isoSure = t => { const h = (t.match(/(\d+)\s*sa/) || [])[1], m = (t.match(/(\d+)\s*dk/) || [])[1]; return h || m ? 'PT' + (h ? h + 'H' : '') + (m ? m + 'M' : '') : null; };
+
 const ctx = { fotoHero, ILFOTO, ilOzgun, IL_STAT, sureYaz, sayfa, esc, de, pzr, gunTarih, imsakiye, N, KADIR_IDX, IDX, SITE, faqSchema, crumbSchema, sssHtml, OUT, ROOT, dini, IL };
 require('./build-dini.js')(ctx);
 
@@ -339,18 +346,24 @@ sayfa({
 
 menuler.forEach((m, i) => {
   const t = gunTarih(i), onc = menuler[i - 1], son = menuler[i + 1];
-  const recipe = {
+  const foto = TFOTO.includes(m.gun);
+  const recipe = foto ? {
     '@context': 'https://schema.org', '@type': 'Recipe', name: m.tarif.ad, recipeCuisine: 'Türk mutfağı',
     recipeCategory: 'Ramazan', recipeYield: `${m.tarif.kisi} kişilik`, inLanguage: 'tr-TR',
+    image: [`${SITE}/assets/tarifler/${m.gun}.webp`],
+    author: { '@type': 'Organization', name: 'Ramazan Menüsü', url: SITE + '/' },
+    datePublished: YAYIN,
     description: `Ramazan ${m.gun}. gün iftar menüsü için ${m.tarif.ad} tarifi.`,
+    keywords: `${m.tarif.ad}, iftar menüsü, ramazan ${m.gun}. gün`,
+    ...(isoSure(m.tarif.sure) ? { totalTime: isoSure(m.tarif.sure) } : {}),
     recipeIngredient: m.tarif.malzeme,
     recipeInstructions: m.tarif.adimlar.map(a => ({ '@type': 'HowToStep', text: a }))
-  };
+  } : null;
   sayfa({
     yol: `menu/${m.gun}-gun/`, aktif: 'menu',
     baslik: `Ramazan ${m.gun}. Gün İftar ve Sahur Menüsü (${t.kisa} 2027)`,
     aciklama: pzr(`Ramazan'ın ${m.gun}. günü (${t.uzun}) iftar menüsü: ${m.iftar.corba}, ${m.iftar.ana}, ${m.iftar.yan}, ${m.iftar.tatli}. Sahur önerisi ve ${m.tarif.ad} tarifi.`),
-    schema: [recipe, crumbSchema([['Ana sayfa', ''], ['Günlük menü', 'menu/'], [`${m.gun}. gün`, `menu/${m.gun}-gun/`]])],
+    schema: [recipe, crumbSchema([['Ana sayfa', ''], ['Günlük menü', 'menu/'], [`${m.gun}. gün`, `menu/${m.gun}-gun/`]])].filter(Boolean),
     hero: `<section class="hero"><div class="wrap hero-grid"><div>
 <div class="breadcrumb"><a href="../../${IDX}">Ana sayfa</a> › <a href="../${IDX}">Günlük menü</a> › ${m.gun}. gün</div>
 <span class="eyebrow">${t.uzun}${i === KADIR_IDX ? ' · Kadir Gecesi' : ''}${i === N - 1 ? ' · Arefe' : ''}</span>
@@ -361,6 +374,7 @@ menuler.forEach((m, i) => {
 ${menuBoard(m)}
 <div class="oneri"><h3>Günün sağlık önerisi: ${esc(m.oneri.baslik)}</h3><p>${esc(m.oneri.metin)}</p></div>
 <div class="tarif">
+  ${foto ? `<img class="tarif-foto" src="../../assets/tarifler/${m.gun}.webp" alt="${esc(m.tarif.ad)}" width="1200" height="900" loading="lazy">` : ''}
   <span class="eyebrow" style="color:var(--olive)">Günün tarifi</span>
   <h2 style="margin-top:.1em">${esc(m.tarif.ad)}</h2>
   <div class="tarif-meta"><span>⏱ ${esc(m.tarif.sure)}</span><span>🍽 ${m.tarif.kisi} kişilik</span></div>

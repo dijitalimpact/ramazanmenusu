@@ -251,3 +251,4 @@ table.imsakiye{width:100%;border-collapse:collapse;font-variant-numeric:tabular-
 .hero.hero-foto{background:linear-gradient(180deg,rgba(15,24,43,.78),rgba(22,33,58,.9)),var(--foto) center/cover no-repeat,var(--night)}
 .hero.hero-foto::before{display:none}
 .foto-kredi{position:absolute;right:14px;bottom:8px;z-index:3;margin:0;font-size:.72rem;color:rgba(255,255,255,.6)}
+.tarif-foto{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:14px;margin-bottom:16px;max-height:420px}
