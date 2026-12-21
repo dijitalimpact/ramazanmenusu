@@ -2,7 +2,7 @@
 module.exports = [
 {
   slug: "ekonomik-iftar-menusu",
-  tarih: "2027-01-21",
+  tarih: "2026-12-21",
   baslik: "Ekonomik ve Besleyici İftar Menüsü Nasıl Hazırlanır?",
   ozet: "Bütçeyi zorlamadan besleyici iftar sofrası kurmanın yolları: bakliyat, mevsim sebzeleri, akıllı alışveriş ve artan yemekleri değerlendirme.",
   kategori: "İftar",
@@ -58,7 +58,7 @@ module.exports = [
 },
 {
   slug: "teravih-oncesi-beslenme",
-  tarih: "2027-01-23",
+  tarih: "2026-12-21",
   baslik: "Teravihe Gitmeden Önce İftarda Nelere Dikkat Edilmeli?",
   ozet: "Teravih namazını rahat kılmak için iftar sofrasında porsiyon, zamanlama ve içecek seçimi; teravih sonrası ne yenmeli?",
   kategori: "İftar",
@@ -104,7 +104,7 @@ module.exports = [
 },
 {
   slug: "sahurda-kalkamayanlar-icin-oneriler",
-  tarih: "2027-01-25",
+  tarih: "2026-12-21",
   baslik: "Sahura Kalkmakta Zorlananlar İçin 8 Pratik Öneri",
   ozet: "Sahura kalkamıyorum diyenler için alarm, uyku ve gece hazırlığı önerileri; 10 dakikada hazırlanan sahur tabakları.",
   kategori: "Sahur",
@@ -161,7 +161,7 @@ module.exports = [
 },
 {
   slug: "ramazan-alisveris-listesi",
-  tarih: "2027-01-27",
+  tarih: "2026-12-21",
   baslik: "Ramazan Alışveriş Listesi: Sağlıklı Bir Ay İçin Mutfak Rehberi",
   ozet: "Ramazan'a girmeden önce mutfağınızda bulunması gereken temel malzemeler: bakliyat, tahıl, süt ürünleri, kuru meyve ve sebze listesi.",
   kategori: "Pratik",
@@ -249,7 +249,7 @@ module.exports = [
 },
 {
   slug: "ramazan-mutfak-hazirlik",
-  tarih: "2027-01-29",
+  tarih: "2026-12-21",
   baslik: "Ramazan'da Mutfakta Zaman Kazandıran 10 Hazırlık İpucu",
   ozet: "İftar telaşını azaltmak için önceden hazırlık: haftalık menü, dondurulabilen yemekler, bakliyat haşlama, sahur hazırlığı ve pratik mutfak düzeni.",
   kategori: "Pratik",

@@ -2,7 +2,7 @@
 module.exports = [
 {
   slug: "ramazanda-agiz-kokusu",
-  tarih: "2027-01-01",
+  tarih: "2026-12-21",
   baslik: "Oruçta Ağız Kokusu: Nedenleri ve Azaltmanın Yolları",
   ozet: "Oruçluyken ağız kokusu neden olur? Sahur ve iftarda ağız bakımı, su tüketimi ve beslenmeyle ağız kokusunu azaltmanın pratik yolları.",
   kategori: "Sağlık",
@@ -48,7 +48,7 @@ module.exports = [
 },
 {
   slug: "sahurda-cay-kahve-icilir-mi",
-  tarih: "2027-01-03",
+  tarih: "2026-12-21",
   baslik: "Sahurda Çay ve Kahve İçmek Susatır mı?",
   ozet: "Sahurda çay ve kahve içilir mi, gün boyu susuzluğa ve uykusuzluğa etkisi nedir? Ramazan'da kafeini akıllıca tüketmenin yolları.",
   kategori: "Sahur",
@@ -89,7 +89,7 @@ module.exports = [
 },
 {
   slug: "ramazanda-tansiyon",
-  tarih: "2027-01-05",
+  tarih: "2026-12-21",
   baslik: "Yüksek Tansiyonu Olanlar Ramazan'da Nelere Dikkat Etmeli?",
   ozet: "Hipertansiyonu olanlar oruç tutabilir mi? İlaç saatleri, tuz, su ve beslenme konusunda dikkat edilmesi gerekenler ve uyarı işaretleri.",
   kategori: "Özel Durumlar",
@@ -142,7 +142,7 @@ module.exports = [
 },
 {
   slug: "ramazanda-uyku-duzeni",
-  tarih: "2027-01-07",
+  tarih: "2026-12-21",
   baslik: "Ramazanda Uyku Düzeni Nasıl Korunur?",
   ozet: "Sahur için gece kalkarken yeterli ve kaliteli uyku almanın yolları: uyku planı, kısa şekerleme, kafein ve ekran alışkanlıkları.",
   kategori: "Sağlık",
@@ -185,7 +185,7 @@ module.exports = [
 },
 {
   slug: "kis-ramazani-beslenme",
-  tarih: "2027-01-09",
+  tarih: "2026-12-21",
   baslik: "Kış Ramazan'ında Beslenme: Kısa Oruç Günlerine Özel Öneriler",
   ozet: "2027 Ramazan'ı kışa denk geliyor. Kısa oruç süreleri, soğuk hava ve kış sebzeleriyle Ramazan beslenmesi nasıl olmalı?",
   kategori: "Sağlık",

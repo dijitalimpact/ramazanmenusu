@@ -2,7 +2,7 @@
 module.exports = [
 {
   slug: "ramazan-oncesi-hazirlik",
-  tarih: "2026-12-22",
+  tarih: "2026-12-21",
   baslik: "Ramazan'a Nasıl Hazırlanılır? Oruca Geçiş İçin 7 Öneri",
   ozet: "Ramazan'a birkaç hafta kala uyku, kafein, öğün düzeni ve sağlık kontrolüyle vücudu oruca hazırlamanın pratik yolları.",
   kategori: "Pratik",
@@ -40,7 +40,7 @@ module.exports = [
 },
 {
   slug: "iftarda-hurma",
-  tarih: "2026-12-24",
+  tarih: "2026-12-21",
   baslik: "İftarı Hurmayla Açmak: Faydaları ve Kaç Tane Yenmeli?",
   ozet: "İftarı neden hurmayla açarız? Hurmanın uzun açlıktan sonra sağladığı faydalar, kaç tane yenmesi gerektiği ve kimlerin dikkat etmesi gerektiği.",
   kategori: "İftar",
@@ -82,7 +82,7 @@ module.exports = [
 },
 {
   slug: "sahurda-yumurta-yemek",
-  tarih: "2026-12-26",
+  tarih: "2026-12-21",
   baslik: "Sahurda Yumurta Yemek Tok Tutar mı? En İyi Yumurta Tarifleri",
   ozet: "Yumurta neden sahurun yıldızı? Tokluk sağlayan özellikleri, haşlama-omlet-menemen karşılaştırması ve sahura uygun pratik yumurta tarifleri.",
   kategori: "Sahur",
@@ -126,7 +126,7 @@ module.exports = [
 },
 {
   slug: "ramazanda-kabizlik",
-  tarih: "2026-12-28",
+  tarih: "2026-12-21",
   baslik: "Ramazanda Kabızlık Neden Olur, Nasıl Önlenir?",
   ozet: "Oruçta sık görülen kabızlığın nedenleri ve lif, su, hareket ve öğün düzeniyle önlemenin pratik yolları.",
   kategori: "Sağlık",
@@ -180,7 +180,7 @@ module.exports = [
 },
 {
   slug: "iftar-sonrasi-siskinlik",
-  tarih: "2026-12-30",
+  tarih: "2026-12-21",
   baslik: "İftar Sonrası Şişkinlik ve Gaz: Nedenleri ve Çözümleri",
   ozet: "İftardan sonra yaşanan şişkinlik, gaz ve ağırlık hissinin nedenleri ve önlemek için iftar sofrasında yapılabilecek değişiklikler.",
   kategori: "İftar",

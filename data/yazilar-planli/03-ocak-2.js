@@ -2,7 +2,7 @@
 module.exports = [
 {
   slug: "yaslilar-ve-oruc",
-  tarih: "2027-01-11",
+  tarih: "2026-12-21",
   baslik: "Yaşlılar ve Oruç: Ramazan'da Nelere Dikkat Edilmeli?",
   ozet: "İleri yaştaki bireyler oruç tutarken susuzluk, ilaç düzeni ve beslenme konusunda nelere dikkat etmeli? Aile bireyleri için pratik öneriler.",
   kategori: "Özel Durumlar",
@@ -48,7 +48,7 @@ module.exports = [
 },
 {
   slug: "cocuklar-ve-oruc",
-  tarih: "2027-01-13",
+  tarih: "2026-12-21",
   baslik: "Çocuklar ve Oruç: Oruç Tutmak İsteyen Çocuklar İçin Rehber",
   ozet: "Oruç tutmak isteyen çocuklar için beslenme, su ve dinlenme önerileri; çocuğu oruca nasıl alıştırabilirsiniz, hangi belirtilerde orucu açmalı?",
   kategori: "Özel Durumlar",
@@ -89,7 +89,7 @@ module.exports = [
 },
 {
   slug: "ramazanda-ilac-kullanimi",
-  tarih: "2027-01-15",
+  tarih: "2026-12-21",
   baslik: "Ramazanda İlaç Kullanımı: İlaç Saatleri Nasıl Planlanır?",
   ozet: "Düzenli ilaç kullananlar Ramazan'da ilaç saatlerini nasıl düzenlemeli? Hekim ve eczacıya sorulması gerekenler ve sık yapılan hatalar.",
   kategori: "Özel Durumlar",
@@ -140,7 +140,7 @@ module.exports = [
 },
 {
   slug: "ramazanda-yorgunluk-halsizlik",
-  tarih: "2027-01-17",
+  tarih: "2026-12-21",
   baslik: "Oruçta Yorgunluk ve Halsizlik: Nedenleri ve Çözümleri",
   ozet: "Oruçluyken öğleden sonra bastıran yorgunluk ve halsizliğin olası nedenleri ve sahur, su, uyku ve hareketle enerjinizi korumanın yolları.",
   kategori: "Sağlık",
@@ -187,7 +187,7 @@ module.exports = [
 },
 {
   slug: "sahurda-yulaf-tarifleri",
-  tarih: "2027-01-19",
+  tarih: "2026-12-21",
   baslik: "Sahur İçin 5 Pratik Yulaf Tarifi: İftara Kadar Tok Tutar",
   ozet: "Yulaf neden sahur için ideal? Gece hazırlanan yulaftan sıcak yulaf lapasına, sahura uygun 5 pratik ve doyurucu yulaf tarifi.",
   kategori: "Sahur",
