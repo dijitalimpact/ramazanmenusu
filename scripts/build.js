@@ -228,7 +228,7 @@ if (TFOTO.length) { fs.mkdirSync(path.join(OUT, 'assets/tarifler'), { recursive:
 // "1 sa 15 dk (ıslatma hariç)" -> PT1H15M
 const isoSure = t => { const h = (t.match(/(\d+)\s*sa/) || [])[1], m = (t.match(/(\d+)\s*dk/) || [])[1]; return h || m ? 'PT' + (h ? h + 'H' : '') + (m ? m + 'M' : '') : null; };
 
-const ctx = { fotoHero, ILFOTO, ilOzgun, IL_STAT, sureYaz, sayfa, esc, de, pzr, gunTarih, imsakiye, N, KADIR_IDX, IDX, SITE, faqSchema, crumbSchema, sssHtml, OUT, ROOT, dini, IL };
+const ctx = { linkTemizle, fotoHero, ILFOTO, ilOzgun, IL_STAT, sureYaz, sayfa, esc, de, pzr, gunTarih, imsakiye, N, KADIR_IDX, IDX, SITE, faqSchema, crumbSchema, sssHtml, OUT, ROOT, dini, IL };
 require('./build-dini.js')(ctx);
 
 // ---------- ana sayfa ----------

@@ -4,9 +4,9 @@ const fs = require('fs');
 const path = require('path');
 
 module.exports = function (ctx) {
-  const { fotoHero, ILFOTO, ilOzgun, sayfa, esc, de, pzr, gunTarih, imsakiye, N, KADIR_IDX, IDX, SITE, faqSchema, crumbSchema, sssHtml, OUT, ROOT, dini, IL } = ctx;
+  const { linkTemizle, fotoHero, ILFOTO, ilOzgun, sayfa, esc, de, pzr, gunTarih, imsakiye, N, KADIR_IDX, IDX, SITE, faqSchema, crumbSchema, sssHtml, OUT, ROOT, dini, IL } = ctx;
   const { dualar, bozarmi, tarihler, takvim, KAYNAK_ORUC, genelOlcu } = dini;
-  const doldur = (html, L) => html.replace(/\{L:([^}]*)\}/g, (_, p) => L(p));
+  const doldur = (html, L) => linkTemizle(html.replace(/\{L:([^}]*)\}/g, (_, p) => L(p)));
   const HK = { bozmaz: 'Bozmaz', bozar: 'Bozar', duruma: 'Duruma göre' };
   const hk = h => `<span class="hk hk-${h}">${HK[h]}</span>`;
   const AY = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
@@ -100,7 +100,7 @@ ${b.saglik ? `<p class="uyari">Sağlık durumunuz oruç tutmanıza engel olabili
     baslik: 'Ramazan 2027 Ne Zaman? Ramazan Takvimi, Kandiller ve Bayram',
     aciklama: 'Ramazan 2027 ne zaman başlıyor? İlk sahur, Kadir Gecesi, Ramazan Bayramı, Berat ve Miraç Kandili tarihleri ve geri sayım.',
     hero: L => `<section class="hero"><div class="wrap hero-grid"><div>${crumb(L, [['Ana sayfa', ''], ['Ramazan ne zaman?', null]])}<span class="eyebrow">Diyanet 2027 takvimi</span><h1>Ramazan 2027 Ne Zaman?</h1><p class="lead">Ramazan 8 Şubat 2027 Pazartesi başlıyor. İlk sahur 7 Şubat'ı 8 Şubat'a bağlayan gece; Ramazan Bayramı 9 Mart Salı.</p></div>${gsKart('2027-02-08T00:00:00+03:00', "Ramazan'ın başlamasına")}</div></section>`,
-    govde: L => `<section class="section"><div class="wrap"><div class="grid g3">${tarihler.map(t => `<a class="card" href="${L('ramazan-ne-zaman/' + t.slug + '/')}"><span class="ikon">${IL.ikon.takvim}</span><h3>${esc(t.kisa)}</h3><p>${esc(t.ozet)}</p></a>`).join('')}</div>
+    govde: L => `<section class="section"><div class="wrap"><div class="grid g3">${tarihler.map(t => `<a class="card" href="${L('ramazan-ne-zaman/' + t.slug + '/')}"><span class="ikon">${IL.ikon.takvim}</span><h3>${esc(t.kisa)}</h3><p>${esc(t.ozet)}</p></a>`).join('')}<a class="card" href="${L('bayram-namazi-saati/')}"><span class="ikon">${IL.ikon.saat}</span><h3>Bayram namazı saat kaçta?</h3><p>2027 Ramazan ve Kurban Bayramı namazı saatleri, 81 il.</p></a></div>
 <h2>2026-2027 dini günler takvimi</h2>${takvimHtml()}</div></section>`
   });
   tarihler.forEach(t => {
@@ -113,6 +113,56 @@ ${b.saglik ? `<p class="uyari">Sağlık durumunuz oruç tutmanıza engel olabili
 <h2>Diğer tarihler</h2><div class="grid g3">${tarihler.filter(x => x !== t).slice(0, 6).map(x => `<a class="card" href="${L('ramazan-ne-zaman/' + x.slug + '/')}"><h3>${esc(x.kisa)}</h3><p>${esc(x.ozet)}</p></a>`).join('')}</div></div></section>`
     });
   });
+
+
+  // ================= BAYRAM NAMAZI SAATLERİ =================
+  const BAYRAM = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/bayram-2027.json'), 'utf8'));
+  const bayramNasil = `<h2>Bayram namazı nasıl kılınır?</h2>
+<p>Bayram namazı, bayramın birinci günü güneş doğduktan ve kerahat vakti çıktıktan sonra cemaatle kılınan iki rekâtlık bir namazdır. Hanefi mezhebine göre vaciptir. Kılınışı kısaca şöyledir:</p>
+<ul>
+<li>Bayram namazına niyet edilir ve iftitah tekbiriyle namaza başlanır, Sübhaneke okunur.</li>
+<li><strong>Birinci rekâtta</strong> imamla birlikte üç kez tekbir alınır; ilk iki tekbirde eller kaldırılıp yana salınır, üçüncüsünde bağlanır. Ardından Fâtiha ve bir sure okunur, rükû ve secdeler yapılır.</li>
+<li><strong>İkinci rekâtta</strong> Fâtiha ve sureden sonra yine üç kez tekbir alınıp eller yana salınır, dördüncü tekbirle rükûya gidilir.</li>
+<li>Namaz tamamlandıktan sonra hutbe okunur.</li>
+</ul>
+<p>Camilerde din görevlileri namaz öncesinde kılınışı hatırlatır.</p>`;
+  const bayramNot = `<p class="kaynak">Saatler, Diyanet İşleri Başkanlığı'nın 2026 Ramazan ve Kurban bayramlarında il il açıkladığı bayram namazı saatleriyle kalibre edilmiş bir yöntemle hesaplanmıştır (75 il-saatin 66'sı birebir, en büyük fark 1 dakika). Diyanet, 2027 bayram namazı saatlerini bayramdan önce ayrıca açıklar; kesin saat için camideki duyuruyu ve <a href="https://namazvakitleri.diyanet.gov.tr" rel="noopener">Diyanet</a>'i esas alın.</p>`;
+  sayfa({
+    yol: 'bayram-namazi-saati/', aktif: 'nezaman',
+    baslik: 'Bayram Namazı Saati 2027 – 81 İl Ramazan ve Kurban Bayramı Namazı',
+    aciklama: 'Bayram namazı saat kaçta? 2027 Ramazan Bayramı (9 Mart) ve Kurban Bayramı (16 Mayıs) namazı saatleri 81 il için. İstanbul, Ankara, İzmir ve tüm iller.',
+    schema: [faqSchema([['2027 Ramazan Bayramı namazı ne zaman?', 'Ramazan Bayramı namazı 9 Mart 2027 Salı sabahı kılınacak.'], ['2027 Kurban Bayramı namazı ne zaman?', 'Kurban Bayramı namazı 16 Mayıs 2027 Pazar sabahı kılınacak.'], ['Bayram namazı güneş doğduktan kaç dakika sonra kılınır?', 'Bayram namazı güneş doğduktan ve kerahat vakti çıktıktan sonra kılınır; Diyanet saatleri genellikle güneşin doğuşundan yaklaşık 40 dakika sonrasına denk gelir.']])],
+    hero: L => `<section class="hero"><div class="wrap hero-grid"><div>${crumb(L, [['Ana sayfa', ''], ['Ramazan ne zaman?', 'ramazan-ne-zaman/'], ['Bayram namazı saati', null]])}<span class="eyebrow">2027 · 81 il</span><h1>Bayram Namazı Saatleri 2027</h1><p class="lead">Ramazan Bayramı namazı 9 Mart Salı, Kurban Bayramı namazı 16 Mayıs Pazar sabahı kılınacak. İlinizin bayram namazı saati aşağıda.</p></div>${gsKart('2027-03-09T07:58:00+03:00', 'İstanbul Ramazan Bayramı namazına')}</div></section>`,
+    govde: L => `<section class="section"><div class="wrap">
+<input class="il-ara" data-hedef="bayram-tablo" placeholder="İl ara…" aria-label="İl ara">
+<div class="tablo-wrap"><table class="imsakiye"><thead><tr><th>İl</th><th>Ramazan Bayramı<br>9 Mart 2027</th><th>Kurban Bayramı<br>16 Mayıs 2027</th></tr></thead><tbody id="bayram-tablo">${BAYRAM.iller.map(b => `<tr><td><a href="${L('bayram-namazi-saati/' + b.slug + '/')}">${b.ad}</a></td><td class="aksam">${b.ramazan}</td><td class="imsak">${b.kurban}</td></tr>`).join('')}</tbody></table></div>
+${bayramNot}
+<article class="article">${bayramNasil}</article>
+</div></section>`
+  });
+  for (const b of BAYRAM.iller) {
+    const il = imsakiye.iller.find(x => x.slug === b.slug);
+    const sss = [[`${de(b.ad)} Ramazan Bayramı namazı saat kaçta?`, `2027 Ramazan Bayramı namazı ${de(b.ad)} 9 Mart Salı sabahı saat ${b.ramazan} civarında kılınacak.`], [`${de(b.ad)} Kurban Bayramı namazı saat kaçta?`, `2027 Kurban Bayramı namazı ${de(b.ad)} 16 Mayıs Pazar sabahı saat ${b.kurban} civarında kılınacak.`]];
+    sayfa({
+      yol: `bayram-namazi-saati/${b.slug}/`, aktif: 'nezaman',
+      baslik: `${b.ad} Bayram Namazı Saati 2027 – Saat Kaçta?`,
+      aciklama: `${de(b.ad)} bayram namazı saat kaçta? 2027 Ramazan Bayramı namazı ${b.ramazan} (9 Mart), Kurban Bayramı namazı ${b.kurban} (16 Mayıs).`,
+      schema: [faqSchema(sss), crumbSchema([['Ana sayfa', ''], ['Bayram namazı saati', 'bayram-namazi-saati/'], [b.ad, `bayram-namazi-saati/${b.slug}/`]])],
+      hero: L => fotoHero(`<section class="hero"><div class="wrap hero-grid"><div>${crumb(L, [['Ana sayfa', ''], ['Bayram namazı saati', 'bayram-namazi-saati/'], [b.ad, null]])}<span class="eyebrow">2027</span><h1>${esc(b.ad)} Bayram Namazı Saati</h1>
+<div class="vakit-ozet" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div class="on"><small>Ramazan Bayramı · 9 Mart</small><strong>${b.ramazan}</strong></div><div class="on"><small>Kurban Bayramı · 16 Mayıs</small><strong>${b.kurban}</strong></div></div></div>
+${gsKart(`2027-03-09T${b.ramazan}:00+03:00`, 'Ramazan Bayramı namazına')}</div></section>`, b.slug, '../../'),
+      govde: L => `<section class="section"><div class="wrap"><article class="article">
+<p>${de(b.ad)} <strong>2027 Ramazan Bayramı namazı 9 Mart Salı sabahı saat ${b.ramazan}</strong>, <strong>Kurban Bayramı namazı ise 16 Mayıs Pazar sabahı saat ${b.kurban}</strong> civarında kılınacak. Camiye namaz saatinden 15-20 dakika önce gitmek, hem yer bulmayı hem de namaz öncesi tekbirlere katılmayı kolaylaştırır.</p>
+${bayramNot}
+<h2>${de(b.ad)} Ramazan'ın son günü</h2>
+<p>Ramazan'ın son günü (arefe, 8 Mart) ${de(b.ad)} iftar saati <strong>${il.gunler[N - 1][4]}</strong>; bayram sabahı ise oruç tutulmaz. Tüm vakitler için <a href="${L('iftar-vakti/' + b.slug + '/')}">${b.ad} imsakiyesine</a> bakabilirsiniz.</p>
+${bayramNasil}
+<h2>Sık sorulan sorular</h2>${sssHtml(sss)}
+</article>
+<h2>Diğer illerin bayram namazı saatleri</h2><div class="iller">${BAYRAM.iller.filter(x => x !== b).map(x => `<a href="${L('bayram-namazi-saati/' + x.slug + '/')}">${x.ad} <small>${x.ramazan}</small></a>`).join('')}</div>
+</div></section>`
+    });
+  }
 
   // ================= İFTARA NE KADAR KALDI =================
   const ILLER_MIN = imsakiye.iller.map(i => ({ s: i.slug, a: i.ad, la: i.lat, lo: i.lng }));

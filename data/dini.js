@@ -160,9 +160,23 @@ const tarihler = [
   govde: `<p>Diyanet takvimine göre <strong>2027 Ramazan Bayramı 9 Mart Salı günü başlıyor</strong> ve 11 Mart Perşembe günü sona eriyor. Arefe günü ise Ramazan'ın son günü olan 8 Mart Pazartesi.</p>
 <h2>Bayram tarihleri</h2>
 <ul><li><strong>Arefe:</strong> 8 Mart 2027 Pazartesi (son oruç)</li><li><strong>1. gün:</strong> 9 Mart 2027 Salı</li><li><strong>2. gün:</strong> 10 Mart 2027 Çarşamba</li><li><strong>3. gün:</strong> 11 Mart 2027 Perşembe</li></ul>
+<h2>Bayram namazı saat kaçta?</h2>
+<p>Ramazan Bayramı namazı 9 Mart Salı sabahı kılınacak. İlinizin bayram namazı saatini <a href="{L:bayram-namazi-saati/}">bayram namazı saatleri</a> sayfamızda bulabilirsiniz.</p>
 <h2>Bayramda sağlıklı beslenme</h2>
 <p>Bir ay boyunca iki öğüne alışan sindirim sistemini yormamak için bayram sabahını hafif bir kahvaltıyla açmak ve tatlıyı ölçülü tüketmek iyi olur. Ayrıntılar: <a href="{L:rehber/bayramda-saglikli-beslenme/}">Bayramda sağlıklı beslenme</a>.</p>`,
   sss: [["2027 Ramazan Bayramı hangi gün başlıyor?", "Ramazan Bayramı 9 Mart 2027 Salı günü başlıyor ve 11 Mart Perşembe günü sona eriyor."], ["2027 arefe günü ne zaman?", "Arefe günü 8 Mart 2027 Pazartesi."]] },
+{ slug: "kurban-bayrami-2027", baslik: "Kurban Bayramı 2027 Ne Zaman? Arefe Hangi Gün?", kisa: "Kurban Bayramı ne zaman?",
+  hedef: "2027-05-16T00:00:00+03:00", hedefAd: "Kurban Bayramı'na",
+  ozet: "2027 Kurban Bayramı 16 Mayıs Pazar başlıyor, 19 Mayıs Çarşamba sona eriyor. Arefe 15 Mayıs Cumartesi. Bayram namazı saatleri ve bayram sofrası önerileri.",
+  govde: `<p>Diyanet İşleri Başkanlığı'nın dini günler takvimine göre <strong>2027 Kurban Bayramı 16 Mayıs Pazar günü başlıyor</strong> ve dört gün sürerek 19 Mayıs Çarşamba günü sona eriyor. Arefe günü 15 Mayıs Cumartesi.</p>
+<h2>Kurban Bayramı tarihleri</h2>
+<ul><li><strong>Arefe:</strong> 15 Mayıs 2027 Cumartesi</li><li><strong>1. gün:</strong> 16 Mayıs 2027 Pazar</li><li><strong>2. gün:</strong> 17 Mayıs 2027 Pazartesi</li><li><strong>3. gün:</strong> 18 Mayıs 2027 Salı</li><li><strong>4. gün:</strong> 19 Mayıs 2027 Çarşamba</li></ul>
+<p>Bayramın son günü, aynı zamanda Atatürk'ü Anma, Gençlik ve Spor Bayramı olan 19 Mayıs'a denk geliyor.</p>
+<h2>Bayram namazı saat kaçta?</h2>
+<p>Kurban Bayramı namazı 16 Mayıs Pazar sabahı kılınacak. İlinizin bayram namazı saatini <a href="{L:bayram-namazi-saati/}">bayram namazı saatleri</a> sayfamızda bulabilirsiniz.</p>
+<h2>Kurban Bayramı sofrası</h2>
+<p>Bayramda kırmızı et tüketimi artar. Kurban etinin doğru saklanması ve sindirimi yormayacak şekilde pişirilmesi için <a href="{L:rehber/kurban-eti-nasil-saklanir-pisirilir/}">kurban eti nasıl saklanır ve pişirilir</a> ile <a href="{L:rehber/kurban-bayraminda-saglikli-beslenme/}">Kurban Bayramı'nda sağlıklı beslenme</a> yazılarımıza göz atabilirsiniz.</p>`,
+  sss: [["2027 Kurban Bayramı hangi gün başlıyor?", "2027 Kurban Bayramı 16 Mayıs Pazar başlıyor ve 19 Mayıs Çarşamba sona eriyor."], ["2027 Kurban Bayramı arefesi ne zaman?", "Arefe günü 15 Mayıs 2027 Cumartesi."]] },
 { slug: "berat-kandili-2027", baslik: "Berat Kandili 2027 Ne Zaman?", kisa: "Berat Kandili ne zaman?",
   hedef: "2027-01-22T19:00:00+03:00", hedefAd: "Berat Kandili'ne",
   ozet: "2027 Berat Kandili 22 Ocak Cuma akşamı idrak edilecek. Berat Kandili'nden 17 gün sonra Ramazan başlıyor.",
@@ -195,7 +209,9 @@ const takvim = [
   ["2027-02-08", "Ramazan'ın başlangıcı, ilk oruç"],
   ["2027-03-05", "Kadir Gecesi"],
   ["2027-03-08", "Arefe, son oruç"],
-  ["2027-03-09", "Ramazan Bayramı (9-11 Mart)"]
+  ["2027-03-09", "Ramazan Bayramı (9-11 Mart)"],
+  ["2027-05-15", "Kurban Bayramı arefesi"],
+  ["2027-05-16", "Kurban Bayramı (16-19 Mayıs)"]
 ];
 
 
