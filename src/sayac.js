@@ -3,7 +3,7 @@
 (function () {
   var S = window.SAYAC, A = window.adhan;
   if (!S || !A) return;
-  var ADJ = { fajr: 0.25, sunrise: -6.75, dhuhr: 5, asr: 3, maghrib: 6.25, isha: -0.75 };
+  var ADJ = { fajr: 0.05, sunrise: -6.75, dhuhr: 5, asr: 3, maghrib: 6.5, isha: -0.75 };
   var $ = function (id) { return document.getElementById(id); };
   var store = {
     get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },

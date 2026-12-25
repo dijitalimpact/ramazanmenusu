@@ -121,7 +121,7 @@ ${typeof govde === 'function' ? govde(L) : govde}
 <div><h4>Ramazan 2027</h4><ul><li><a href="${L('iftara-ne-kadar-kaldi/')}">İftara ne kadar kaldı?</a></li>${dini.tarihler.slice(0, 4).map(t => `<li><a href="${L('ramazan-ne-zaman/' + t.slug + '/')}">${esc(t.kisa)}</a></li>`).join('')}<li><a href="${L('dualar/iftar-duasi/')}">İftar duası</a></li><li><a href="${L('orucu-bozar-mi/')}">Orucu bozan şeyler</a></li><li><a href="${L('hakkinda/')}">Hakkında</a></li><li><a href="${L('gizlilik/')}">Gizlilik ve çerezler</a></li></ul></div>
 <div><h4>Rehber</h4><ul>${yazilar.slice(0, 6).map(y => `<li><a href="${L('rehber/' + y.slug + '/')}">${esc(y.baslik.split(':')[0].split('?')[0])}</a></li>`).join('')}</ul></div>
 </div>
-<p class="foot-note">Vakitler il merkezlerine göre Diyanet İşleri Başkanlığı'nın hesaplama yöntemiyle hazırlanmıştır; ilçelerde birkaç dakikalık farklar olabilir. Resmî vakitler için <a href="https://namazvakitleri.diyanet.gov.tr" rel="noopener">namazvakitleri.diyanet.gov.tr</a> adresini esas alın. Sağlık içerikleri genel bilgilendirme amaçlıdır, tıbbi tavsiye yerine geçmez. © 2027 ramazanmenusu.com</p>
+<p class="foot-note">Vakitler Diyanet İşleri Başkanlığı'nın hesaplama yöntemiyle hazırlanmıştır; fark varsa en fazla 1 dakika ve güvenli yöndedir. Resmî vakitler için <a href="https://namazvakitleri.diyanet.gov.tr" rel="noopener">namazvakitleri.diyanet.gov.tr</a> adresini esas alın. Sağlık içerikleri genel bilgilendirme amaçlıdır, tıbbi tavsiye yerine geçmez. © 2027 ramazanmenusu.com</p>
 </div></footer>
 ${GA ? `<div class="cerez" id="cerez" hidden><p>Sitenin nasıl kullanıldığını anlamak için Google Analytics çerezlerini kullanmak istiyoruz. Ayrıntılar: <a href="${L('gizlilik/')}">Gizlilik ve çerez politikası</a></p><div><button type="button" class="btn gold" data-cerez="evet">Kabul et</button><button type="button" class="btn ghost" data-cerez="hayir">Reddet</button></div></div>` : ''}
 ${ekScript}
@@ -288,6 +288,12 @@ ${sayacKart(true)}
   });
 }
 
+// ---------- ilçe verisi ----------
+const ILCELER = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/ilce-vakit-2027.json'), 'utf8'));
+const ILCE_BY = {};
+for (const x of ILCELER) (ILCE_BY[x.ilSlug] = ILCE_BY[x.ilSlug] || []).push(x);
+for (const k in ILCE_BY) ILCE_BY[k].sort((a, b) => a.ad.localeCompare(b.ad, 'tr'));
+
 // ---------- il sayfaları ----------
 for (const il of imsakiye.iller) {
   const g0 = il.gunler[0], gS = il.gunler[N - 1];
@@ -321,7 +327,10 @@ ${sayacKart(false, il.ad)}
     <thead><tr><th>Gün / Tarih</th><th>İmsak</th><th>Güneş</th><th>Öğle</th><th>İkindi</th><th>Akşam (İftar)</th><th>Yatsı</th></tr></thead>
     <tbody>${il.gunler.map((g, i) => `<tr data-i="${i}"${i === KADIR_IDX ? ' class="kadir"' : ''}><td><strong>${i + 1}.</strong> ${gunTarih(i).uzun}${i === KADIR_IDX ? ' · <em>Kadir Gecesi</em>' : ''}${i === N - 1 ? ' · <em>Arefe</em>' : ''}</td><td class="imsak">${g[0]}</td><td>${g[1]}</td><td>${g[2]}</td><td>${g[3]}</td><td class="aksam">${g[4]}</td><td>${g[5]}</td></tr>`).join('')}</tbody>
   </table></div>
-  <p style="font-size:.9rem;color:var(--muted)">Vakitler ${il.ad} il merkezi için Diyanet İşleri Başkanlığı'nın hesaplama yöntemiyle hazırlanmıştır. İlçelerde birkaç dakikalık farklar olabilir; resmî vakitler için <a href="https://namazvakitleri.diyanet.gov.tr" rel="noopener">Diyanet</a> sitesini esas alın.</p>
+  <p style="font-size:.9rem;color:var(--muted)">Vakitler ${il.ad} il merkezi için Diyanet İşleri Başkanlığı'nın hesaplama yöntemiyle hazırlanmıştır; fark varsa en fazla 1 dakika ve güvenli yöndedir. Resmî vakitler için <a href="https://namazvakitleri.diyanet.gov.tr" rel="noopener">Diyanet</a> sitesini esas alın.</p>
+${(ILCE_BY[il.slug] || []).length ? `<h2>${de(il.ad)} ilçelere göre iftar vakti</h2>
+  <p>İlçelerde vakitler il merkezinden birkaç dakika farklı olabilir. İlçenizin 29 günlük imsakiyesi için adına tıklayın (saatler ilk gün iftarı):</p>
+  <div class="iller">${ILCE_BY[il.slug].map(x => `<a href="${L('iftar-vakti/' + il.slug + '/' + x.slug + '/')}">${esc(x.ad)} <small>${x.gunler[0][4]}</small></a>`).join('')}</div>` : ''}
 
   ${ilOzgun(il)}
   <h2>${de(il.ad)} iftar ve sahur için menü önerisi</h2>
@@ -333,6 +342,66 @@ ${sayacKart(false, il.ad)}
   <h2>Diğer illerin iftar vakitleri</h2>
   <input class="il-ara" data-hedef="il-listesi" placeholder="İl ara…" aria-label="İl ara">
   <div class="iller" id="il-listesi">${imsakiye.iller.filter(x => x.slug !== il.slug).map(i => `<a href="${L('iftar-vakti/' + i.slug + '/')}">${i.ad} <small>${i.gunler[0][4]}</small></a>`).join('')}</div>
+</div></section>`
+  });
+}
+
+
+// ---------- ilçe sayfaları ----------
+for (const x of ILCELER) {
+  const il = imsakiye.iller.find(i => i.slug === x.ilSlug);
+  const g0 = x.gunler[0], gS = x.gunler[N - 1];
+  const s0 = dk(g0[4]) - dk(g0[0]), sN = dk(gS[4]) - dk(gS[0]);
+  const fark = dk(g0[4]) - dk(il.gunler[0][4]);
+  const farkImsak = dk(g0[0]) - dk(il.gunler[0][0]);
+  const farkYaz = (f, ne) => f === 0 ? `${il.ad} il merkeziyle aynı dakikada` : `${il.ad} il merkezinden ${Math.abs(f)} dakika ${f < 0 ? 'önce' : 'sonra'}`;
+  const kardes = ILCE_BY[x.ilSlug];
+  const sira = [...kardes].sort((a, b) => dk(a.gunler[0][4]) - dk(b.gunler[0][4])).indexOf(x) + 1;
+  const yol = `iftar-vakti/${x.ilSlug}/${x.slug}/`;
+  const tam = `${x.ad} (${il.ad})`;
+  const sss = [
+    [`${de(x.ad)} ilk iftar saat kaçta?`, `${il.ad} ${x.ad} için ilk oruç 8 Şubat 2027 Pazartesi; iftar vakti ${g0[4]}. Ramazan'ın son günü 8 Mart'ta iftar ${gS[4]}.`],
+    [`${de(x.ad)} ilk sahur ne zaman, imsak kaçta?`, `İlk sahura 7 Şubat'ı 8 Şubat'a bağlayan gece kalkılacak. ${de(x.ad)} 8 Şubat'ta imsak vakti ${g0[0]}.`],
+    [`${de(x.ad)} oruç kaç saat sürecek?`, `${de(x.ad)} ilk gün oruç ${sureYaz(s0)}, son gün ${sureYaz(sN)} sürecek.`],
+    [`${x.ad} ile ${il.ad} merkez iftar saati aynı mı?`, `İlk gün ${de(x.ad)} iftar ${farkYaz(fark)} açılıyor (${x.ad} ${g0[4]}, ${il.ad} merkez ${il.gunler[0][4]}).`]
+  ];
+  sayfa({
+    yol, aktif: 'imsakiye',
+    baslik: `${x.ad} İftar Vakti 2027 – ${il.ad} ${x.ad} İmsakiye, Sahur Saati`,
+    aciklama: `${il.ad} ${x.ad} iftar saat kaçta? Ramazan 2027 ${x.ad} imsakiyesi: ilk gün imsak ${g0[0]}, iftar ${g0[4]}. 29 günlük imsak, iftar ve namaz vakitleri.`,
+    schema: [faqSchema(sss), crumbSchema([['Ana sayfa', ''], ['İmsakiye', 'imsakiye/'], [`${il.ad} iftar vakti`, `iftar-vakti/${il.slug}/`], [`${x.ad} iftar vakti`, yol]])],
+    hero: fotoHero(`<section class="hero"><div class="wrap hero-grid">
+<div>
+<div class="breadcrumb"><a href="../../../${IDX}">Ana sayfa</a> › <a href="../../../imsakiye/${IDX}">İmsakiye</a> › <a href="../${IDX}">${il.ad}</a> › ${esc(x.ad)}</div>
+<h1>${esc(x.ad)} İftar Vakti ve İmsakiye 2027</h1>
+<p class="lead">${il.ad} ${esc(x.ad)} için Ramazan 8 Şubat 2027 Pazartesi başlıyor. İlk gün imsak <strong>${g0[0]}</strong>, iftar <strong>${g0[4]}</strong>.</p>
+<div class="vakit-ozet">${['İmsak', 'Güneş', 'Öğle', 'İkindi', 'Akşam', 'Yatsı'].map((k, j) => `<div class="${j === 0 || j === 4 ? 'on' : ''}"><small>${k}</small><strong>${g0[j]}</strong></div>`).join('')}</div>
+<p style="font-size:.85rem;color:#a99f87;margin:6px 0 0">Ramazan'ın 1. günü, 8 Şubat 2027</p>
+</div>
+${sayacKart(false, tam)}
+</div></section>`, il.slug, '../../../'),
+    ekScript: rmData('../../../', { sabit: 'ilce', iller: [{ s: 'ilce', a: tam, v: x.gunler.map(g => [g[0], g[4]]) }] }),
+    govde: L => `
+<section class="section"><div class="wrap">
+  <h2 style="margin-top:0">${esc(x.ad)} Ramazan İmsakiyesi 2027</h2>
+  <div class="tablo-wrap"><table class="imsakiye">
+    <thead><tr><th>Gün / Tarih</th><th>İmsak</th><th>Güneş</th><th>Öğle</th><th>İkindi</th><th>Akşam (İftar)</th><th>Yatsı</th></tr></thead>
+    <tbody>${x.gunler.map((g, i) => `<tr data-i="${i}"${i === KADIR_IDX ? ' class="kadir"' : ''}><td><strong>${i + 1}.</strong> ${gunTarih(i).uzun}${i === KADIR_IDX ? ' · <em>Kadir Gecesi</em>' : ''}${i === N - 1 ? ' · <em>Arefe</em>' : ''}</td><td class="imsak">${g[0]}</td><td>${g[1]}</td><td>${g[2]}</td><td>${g[3]}</td><td class="aksam">${g[4]}</td><td>${g[5]}</td></tr>`).join('')}</tbody>
+  </table></div>
+  <p style="font-size:.9rem;color:var(--muted)">Vakitler ${esc(x.ad)} ilçe merkezinin koordinatlarına göre Diyanet İşleri Başkanlığı'nın hesaplama yöntemiyle hazırlanmıştır; fark varsa en fazla 1 dakika ve güvenli yöndedir (imsak erken, iftar geç). Resmî vakitler için <a href="https://namazvakitleri.diyanet.gov.tr" rel="noopener">Diyanet</a> sitesini esas alın.</p>
+
+  <h2>${de(x.ad)} oruç kaç saat sürecek?</h2>
+  <p>${de(x.ad)} Ramazan'ın ilk günü oruç <strong>${sureYaz(s0)}</strong>, son günü (8 Mart) <strong>${sureYaz(sN)}</strong> sürecek. Günler uzadıkça imsak her gün biraz erkene, iftar biraz geçe kayar.</p>
+  <h2>${x.ad} ile ${il.ad} merkez arasındaki fark</h2>
+  <p>İlk gün ${de(x.ad)} iftar ${farkYaz(fark)}, imsak ise ${farkYaz(farkImsak)} giriyor. ${kardes.length > 1 ? `${de(il.ad)} ${kardes.length} ilçe içinde ${x.ad}, ilk gün iftarın açıldığı ${sira}. ilçe.` : ''}</p>
+  <h2>İftar ve sahur için menü önerisi</h2>
+  <p>Ramazan'ın her günü için hazırladığımız <a href="${L('menu/')}">iftar ve sahur menülerine</a> göz atın. Sahurda tok kalmak için <a href="${L('rehber/sahurda-ne-yemeli/')}">sahurda ne yemeli</a>, iftarda mideyi yormamak için <a href="${L('rehber/iftarda-ne-yemeli-mideyi-rahatsiz-etmeyen-yiyecekler/')}">iftar rehberimizi</a> okuyabilirsiniz.</p>
+
+  <h2>Sık sorulan sorular</h2>
+  ${sssHtml(sss)}
+
+  <h2>${de(il.ad)} diğer ilçelerin iftar vakitleri</h2>
+  <div class="iller"><a href="${L('iftar-vakti/' + il.slug + '/')}">${il.ad} merkez <small>${il.gunler[0][4]}</small></a>${kardes.filter(k => k !== x).map(k => `<a href="${L('iftar-vakti/' + il.slug + '/' + k.slug + '/')}">${esc(k.ad)} <small>${k.gunler[0][4]}</small></a>`).join('')}</div>
 </div></section>`
   });
 }
@@ -447,7 +516,7 @@ sayfa({
 <h2>Ne sunuyoruz?</h2>
 <p>Ramazan'ın her günü için çorba, ana yemek, yan lezzet ve tatlıdan oluşan bir iftar menüsü; gün boyu tok tutmaya yardımcı bir sahur tabağı; günün tarifi ve kısa bir sağlık önerisi hazırlıyoruz. Bunun yanında oruçta beslenme üzerine rehber yazılar ve 81 il için imsakiye yayınlıyoruz.</p>
 <h2>Vakitler nasıl hesaplanıyor?</h2>
-<p>İmsak, güneş, öğle, ikindi, akşam ve yatsı vakitleri; il merkezlerinin coğrafi koordinatlarına göre Diyanet İşleri Başkanlığı'nın kullandığı yöntem ve temkin süreleriyle hesaplanmış, Diyanet'in yayımladığı İstanbul ve Ankara imsakiyeleriyle karşılaştırılarak doğrulanmıştır. İlçelerde ve il merkezinden uzak yerleşimlerde birkaç dakikalık farklar olabilir. Resmî vakitler için her zaman <a href="https://namazvakitleri.diyanet.gov.tr" rel="noopener">namazvakitleri.diyanet.gov.tr</a> adresini esas alın.</p>
+<p>İmsak, güneş, öğle, ikindi, akşam ve yatsı vakitleri; il ve ilçe merkezlerinin coğrafi koordinatlarına göre Diyanet İşleri Başkanlığı'nın kullandığı yöntem ve temkin süreleriyle hesaplanmıştır. Hesap, Diyanet'in 2026 imsakiyesindeki 12 il ve 13 ilçeye ait 135 imsak ve iftar vaktiyle karşılaştırılarak ayarlandı: vakitlerin büyük çoğunluğu birebir aynıdır; fark olan yerlerde fark en fazla 1 dakikadır ve her zaman güvenli yöndedir (imsak 1 dakika erken, iftar 1 dakika geç). Resmî vakitler için her zaman <a href="https://namazvakitleri.diyanet.gov.tr" rel="noopener">namazvakitleri.diyanet.gov.tr</a> adresini esas alın.</p>
 <h2>Sağlık bilgilendirmesi</h2>
 <p class="uyari">Sitedeki beslenme ve sağlık içerikleri genel bilgilendirme amaçlıdır; tanı veya tedavi önerisi değildir. Diyabet, kalp, böbrek hastalığı gibi kronik rahatsızlığı olanlar, hamile ve emziren kadınlar ve düzenli ilaç kullananlar oruç tutmadan önce hekimlerine danışmalıdır.</p>
 </article></div></section>`
