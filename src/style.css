@@ -252,3 +252,18 @@ table.imsakiye{width:100%;border-collapse:collapse;font-variant-numeric:tabular-
 .hero.hero-foto::before{display:none}
 .foto-kredi{position:absolute;right:14px;bottom:8px;z-index:3;margin:0;font-size:.72rem;color:rgba(255,255,255,.6)}
 .tarif-foto{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:14px;margin-bottom:16px;max-height:420px}
+
+/* Besin değeri tablosu */
+.besin{margin:28px 0}
+.besin-tablo td small{color:var(--muted);font-weight:400}
+.besin-tablo .besin-tur{text-transform:uppercase;letter-spacing:.06em;font-size:.7rem;color:var(--gold-d)}
+.besin-tablo tr.besin-toplam td{background:rgba(201,162,77,.12)}
+.besin-tablo td:first-child{white-space:normal}
+.besin-tablo .kisa{display:none}
+@media (max-width:640px){
+  .besin-tablo{min-width:0!important;width:100%;font-size:.8rem}
+  .besin-tablo th,.besin-tablo td{padding:8px 4px!important}
+  .besin-tablo td:first-child{white-space:normal}
+  .besin-tablo th{font-size:.62rem;letter-spacing:.02em}
+  .besin-tablo .uzun{display:none}.besin-tablo .kisa{display:inline}
+}

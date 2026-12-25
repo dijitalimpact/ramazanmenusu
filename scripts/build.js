@@ -169,6 +169,21 @@ const menuBoard = m => `
   </div>
 </div>`;
 
+const BESIN = require('./besin.js');
+const besinSatir = (x, tur) => `<tr><td>${tur ? `<small class="besin-tur">${tur}</small><br>` : ''}<strong>${esc(x.ad)}</strong>${x.porsiyon ? `<br><small>${esc(x.porsiyon)}</small>` : ''}</td><td class="aksam">${x.kcal}</td><td>${x.p} g</td><td>${x.k} g</td><td>${x.y} g</td></tr>`;
+const besinToplam = (ad, t) => `<tr class="besin-toplam"><td><strong>${ad}</strong></td><td class="aksam"><strong>≈${t.kcal}</strong></td><td><strong>${t.p} g</strong></td><td><strong>${t.k} g</strong></td><td><strong>${t.y} g</strong></td></tr>`;
+const besinTablo = m => { const d = BESIN.gun(m); const tur = ['Çorba', 'Ana yemek', 'Yanında', 'Tatlı'];
+  return `<section class="besin" id="kalori">
+<h2>Bu menü kaç kalori?</h2>
+<p>Bugünkü menü 1 kişilik standart porsiyonlarla toplam <strong>yaklaşık ${d.gunT.kcal} kcal</strong>: iftar sofrası ≈${d.iftarT.kcal} kcal, sahur ≈${d.sahurT.kcal} kcal. Günün toplamında ${d.gunT.p} g protein, ${d.gunT.k} g karbonhidrat, ${d.gunT.y} g yağ ve ${d.gunT.lif} g lif var.</p>
+<div class="tablo-wrap"><table class="imsakiye besin-tablo">
+<thead><tr><th>Yemek ve porsiyon</th><th>Kalori<span class="uzun"> (kcal)</span></th><th>Protein</th><th><span class="uzun">Karbonhidrat</span><span class="kisa">Karb.</span></th><th>Yağ</th></tr></thead>
+<tbody>${d.iftar.map((x, j) => besinSatir(x, tur[j])).join('')}${besinToplam('İftar toplamı', d.iftarT)}
+${d.sahur.filter(x => x.kcal > 0).map(x => besinSatir(x, 'Sahur')).join('')}${besinToplam('Sahur toplamı', d.sahurT)}
+${besinToplam('Günün toplamı', d.gunT)}</tbody></table></div>
+<p class="kaynak">Değerler, her yemeğin standart 1 kişilik tarifindeki çiğ malzeme ağırlıkları üzerinden ABD Tarım Bakanlığı'nın besin veri tabanı <a href="https://fdc.nal.usda.gov/" rel="noopener">USDA FoodData Central (SR Legacy)</a> kullanılarak hesaplanmıştır ve yaklaşıktır; kullandığınız malzeme, yağ miktarı ve porsiyon büyüklüğüne göre değişir. Ekmek, pide ve içecekler dahil değildir: 1 dilim (≈50 g) beyaz ekmek veya pide yaklaşık ${BESIN.PIDE.kcal} kcal ekler. Günlük enerji ihtiyacı yaş, cinsiyet, kilo ve hareket düzeyine göre kişiden kişiye değişir; kronik bir hastalığınız varsa ya da kilo hedefiniz için doktorunuza veya bir diyetisyene danışın.</p>
+</section>`; };
+
 const faqSchema = sss => ({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: sss.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) });
 const crumbSchema = items => ({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: items.map(([ad, url], i) => ({ '@type': 'ListItem', position: i + 1, name: ad, item: SITE + '/' + url })) });
 const sssHtml = sss => `<div class="sss">${sss.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div>`;
@@ -424,7 +439,7 @@ sayfa({
   baslik: 'Ramazan Menüsü 2027 – 29 Günlük İftar ve Sahur Menüsü',
   aciklama: 'Ramazan\'ın her günü için dengeli iftar ve sahur menüsü, günün tarifi ve sağlık önerisi. 29 gün, 29 farklı sofra.',
   hero: `<section class="hero"><div class="wrap"><span class="eyebrow">29 gün · 29 sofra</span><h1>Günlük İftar ve Sahur Menüleri</h1><p class="lead">Her gün için çorba, ana yemek, yan lezzet ve tatlıdan oluşan bir iftar menüsü; iftara kadar tok tutan bir sahur tabağı; bir tarif ve bir sağlık önerisi.</p></div></section>`.replace('<div class="wrap">', '<div class="wrap hero-grid"><div>').replace('</div></section>', `</div><div class="hero-illus">${IL.iftarSofrasi}</div></div></section>`),
-  govde: L => `<section class="section"><div class="wrap"><div class="grid g3">${menuler.map((m, i) => `<a class="card" href="${L('menu/' + m.gun + '-gun/')}"><span class="tag">${m.gun}. gün · ${gunTarih(i).kisa}</span><h3>${esc(m.baslik)}</h3><p><strong>İftar:</strong> ${esc(m.iftar.corba)}, ${esc(m.iftar.ana)}<br><strong>Sahur:</strong> ${esc(m.sahur.slice(0, 3).join(', '))}</p></a>`).join('')}</div></div></section>`
+  govde: L => `<section class="section"><div class="wrap"><div class="grid g3">${menuler.map((m, i) => `<a class="card" href="${L('menu/' + m.gun + '-gun/')}"><span class="tag">${m.gun}. gün · ${gunTarih(i).kisa}</span><h3>${esc(m.baslik)}</h3><p><strong>İftar:</strong> ${esc(m.iftar.corba)}, ${esc(m.iftar.ana)}<br><strong>Sahur:</strong> ${esc(m.sahur.slice(0, 3).join(', '))}<br><small>≈${BESIN.gun(m).gunT.kcal} kcal / gün</small></p></a>`).join('')}</div></div></section>`
 });
 
 menuler.forEach((m, i) => {
@@ -445,7 +460,7 @@ menuler.forEach((m, i) => {
   sayfa({
     yol: `menu/${m.gun}-gun/`, aktif: 'menu',
     baslik: `Ramazan ${m.gun}. Gün İftar ve Sahur Menüsü (${t.kisa} 2027)`,
-    aciklama: pzr(`Ramazan'ın ${m.gun}. günü (${t.uzun}) iftar menüsü: ${m.iftar.corba}, ${m.iftar.ana}, ${m.iftar.yan}, ${m.iftar.tatli}. Sahur önerisi ve ${m.tarif.ad} tarifi.`),
+    aciklama: pzr(`Ramazan'ın ${m.gun}. günü (${t.uzun}) iftar menüsü: ${m.iftar.corba}, ${m.iftar.ana}, ${m.iftar.yan}, ${m.iftar.tatli}. Sahur önerisi, kalori değerleri ve ${m.tarif.ad} tarifi.`),
     schema: [recipe, crumbSchema([['Ana sayfa', ''], ['Günlük menü', 'menu/'], [`${m.gun}. gün`, `menu/${m.gun}-gun/`]])].filter(Boolean),
     hero: `<section class="hero"><div class="wrap hero-grid"><div>
 <div class="breadcrumb"><a href="../../${IDX}">Ana sayfa</a> › <a href="../${IDX}">Günlük menü</a> › ${m.gun}. gün</div>
@@ -455,6 +470,7 @@ menuler.forEach((m, i) => {
 </div><div class="hero-illus">${IL.iftarSofrasi}</div></div></section>`,
     govde: L => `<section class="section"><div class="wrap">
 ${menuBoard(m)}
+${besinTablo(m)}
 <div class="oneri"><h3>Günün sağlık önerisi: ${esc(m.oneri.baslik)}</h3><p>${esc(m.oneri.metin)}</p></div>
 <div class="tarif">
   ${foto ? `<img class="tarif-foto" src="../../assets/tarifler/${m.gun}.webp" alt="${esc(m.tarif.ad)}" width="1200" height="900" loading="lazy">` : ''}
